@@ -2,29 +2,6 @@
 {
   public class Movie
   {
-    /*
-    SELECT
-    CASE
-      WHEN ty.name IN ('bigint') THEN 'public long' + IIF(c.is_nullable = 1, '?', '') + ' '  + c.name + ' {  get; set; }'
-      WHEN ty.name IN ('varchar') THEN 'public string' + IIF(c.is_nullable = 1, '?', '') + ' '  + c.name + ' {  get; set; }'
-      WHEN ty.name IN ('decimal') THEN 'public decimal' + IIF(c.is_nullable = 1, '?', '') + ' '  + c.name + ' {  get; set; }'
-      WHEN ty.name IN ('datetime') THEN 'public DateTime' + IIF(c.is_nullable = 1, '?', '') + ' '  + c.name + ' {  get; set; }'
-      ELSE NULL
-    END,
-    c.name,
-    ty.name
-  FROM
-    sys.tables t
-    INNER JOIN sys.columns c
-    ON t.object_id = c.object_id
-    INNER JOIN sys.types ty
-    ON c.user_type_id = ty.user_type_id
-  WHERE
-    t.name = 'Movie'
-  ORDER BY
-    c.column_id
-    */
-
     public long id { get; set; }
     public string unique_movie_title { get; set; }
     public string title { get; set; }

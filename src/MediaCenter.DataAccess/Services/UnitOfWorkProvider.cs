@@ -1,4 +1,6 @@
-﻿using System.Configuration;
+﻿using System.Diagnostics;
+using MediaCenter.Common;
+using System.Configuration;
 using Microsoft.Data.SqlClient;
 
 namespace MediaCenter.DataAccess.Services
@@ -12,14 +14,26 @@ namespace MediaCenter.DataAccess.Services
 
       using (SqlConnection con = new SqlConnection(connectionString))
       {
+        SearchDiagnostics.Write("SQL connection opening.");
+        var connectionTimer = Stopwatch.StartNew();
+
         try
         {
           await con.OpenAsync();
+
+          connectionTimer.Stop();
+          SearchDiagnostics.Write($"SQL connection opened in {connectionTimer.ElapsedMilliseconds} ms.");
+
           returnValue = await work(con);
           await con.CloseAsync();
         }
         catch (Exception e)
         {
+          if (connectionTimer.IsRunning)
+          {
+            SearchDiagnostics.Write($"SQL connection failed after {connectionTimer.ElapsedMilliseconds} ms: {e.Message}");
+          }
+
           Console.WriteLine(e);
           throw;
         }

@@ -56,9 +56,11 @@ namespace MediaCenter.Views
         }
       }
     }
+
     public MediaPlayerControls()
     {
       InitializeComponent();
+      SourceInitialized += PopupWindowTransitions.Disable;
     }
 
     public void SetPosition(float position)

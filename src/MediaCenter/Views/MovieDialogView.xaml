@@ -1,39 +1,306 @@
-﻿<mahDialogs:CustomDialog
+<mahDialogs:CustomDialog
   x:Class="MediaCenter.Views.MovieDialogView"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-  xmlns:mahDialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
-  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:type="clr-namespace:MediaCenter"
   xmlns:local="clr-namespace:MediaCenter.Views"
-  xmlns:viewModels="clr-namespace:MediaCenter.ViewModels"
+  xmlns:enums="clr-namespace:MediaCenter.Common.Enums;assembly=MediaCenter.Common"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   mc:Ignorable="d"
-  d:DataContext="{d:DesignInstance IsDesignTimeCreatable=False, Type={x:Type viewModels:MovieDialogViewModel}}"
+  xmlns:mahDialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
   mahDialogs:DialogParticipation.Register="{Binding}"
-  Title="MovieDialogView"
-  Height="450"
-  Width="800">
-  <StackPanel>
-    <Button
-      Content="Play"
-      Command="{Binding PlayCommand}" />
-    <TextBlock
-      TextWrapping="Wrap">
-      <Run>
-        Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
-      </Run>
-      <LineBreak />
-      <Run>
-        Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
-      </Run>
-      <LineBreak />
-      <LineBreak />
-      <LineBreak />
-      <LineBreak />
-      <LineBreak />
-    </TextBlock>
-    <Button
-      Content="Close"
-      Command="{Binding CloseCommand}" />
-  </StackPanel>
+  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+  DialogContentMargin="0"
+  DialogContentWidth="*"
+  Width="1825"
+  MaxWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=mah:MetroWindow}}"
+  MaxHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=mah:MetroWindow}}"
+  Focusable="True" Loaded="MovieDialog_Loaded"
+  PreviewKeyDown="MovieDialog_PreviewKeyDown">
+  <mahDialogs:CustomDialog.Resources>
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    <Style x:Key="SeriesArrowButton" TargetType="Button">
+      <Setter Property="local:ControlBevel.Edge" Value="RaisedRound" />
+      <Setter Property="Width" Value="75" />
+      <Setter Property="Height" Value="69" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="#A0A0A0" />
+      <Setter Property="BorderBrush" Value="#737373" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Ellipse Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1" />
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#B8B8B8" />
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#858585" />
+        </Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}" />
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.45" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="DetailLabel" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="Margin" Value="0,0,14,3" />
+    </Style>
+    <Style x:Key="DetailValue" TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+  </mahDialogs:CustomDialog.Resources>
+  <Border Style="{StaticResource PopupOutline}">
+    <Grid Margin="6,8,6,12">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid x:Name="SeriesStrip" Grid.Row="0" Height="362" MaxHeight="362" Margin="0,0,0,10"
+            Visibility="{Binding HasSeries, Converter={StaticResource BooleanToVisibility}}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="40" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="40" />
+        </Grid.ColumnDefinitions>
+        <Button x:Name="PreviousSeriesCover" Grid.ColumnSpan="2" Panel.ZIndex="1" HorizontalAlignment="Left"
+                Style="{StaticResource SeriesArrowButton}" Command="{Binding PreviousCoverCommand}" AutomationProperties.Name="Previous cover">
+          <Image Source="/Assets/MovieDetails/left_arrow.png" Width="25" Height="25" />
+        </Button>
+        <Button x:Name="NextSeriesCover" Grid.Column="1" Grid.ColumnSpan="2" Panel.ZIndex="1" HorizontalAlignment="Right"
+                Style="{StaticResource SeriesArrowButton}" Command="{Binding NextCoverCommand}" AutomationProperties.Name="Next cover">
+          <Image Source="/Assets/MovieDetails/right_arrow.png" Width="25" Height="25" />
+        </Button>
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding VisibleSeriesCovers}" SizeChanged="SeriesCovers_SizeChanged">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Rows="1" Columns="{Binding SeriesCoverColumns}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Padding="0" Margin="2,0" BorderThickness="0" Background="Transparent" MaxWidth="244" HorizontalAlignment="Left"
+                      AutomationProperties.Name="{Binding Title}"
+                      Command="{Binding DataContext.SelectMovieCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                      CommandParameter="{Binding Movie}">
+                <Image MaxWidth="240" MaxHeight="350" Stretch="Uniform" local:DetailPoster.DecodeWidth="480" local:DetailPoster.Uri="{Binding Poster}" Opacity="{Binding Opacity}" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Grid>
+
+      <ComboBox local:ControlBevel.Edge="Recessed" Grid.Row="1" MinHeight="38" ItemsSource="{Binding Movie.MovieFiles}" SelectedItem="{Binding SelectedFile}"
+                DisplayMemberPath="folder" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.FilePickerSize}" FontWeight="Bold" AutomationProperties.Name="{Binding FilePickerName}" />
+      <TextBlock Grid.Row="2" Margin="4,12,0,4" FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.DetailsTitleSize}" FontWeight="Bold" Text="{Binding DetailsTitle}" />
+
+      <ScrollViewer x:Name="MovieDetailsScroll" Grid.Row="3" Margin="0,0,0,8"
+                    VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel TextElement.FontFamily="{x:Static type:Typography.Verdana}" TextElement.FontSize="{x:Static type:Typography.DetailsBodySize}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="31.5*" MaxWidth="568" />
+              <ColumnDefinition Width="68.5*" />
+            </Grid.ColumnDefinitions>
+            <Image x:Name="MainPoster" MaxWidth="568" MaxHeight="811" Stretch="Uniform"
+                   HorizontalAlignment="Left" VerticalAlignment="Top" local:DetailPoster.Uri="{Binding Poster}" />
+            <Grid x:Name="MovieMetadata" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Stretch" Grid.IsSharedSizeScope="True">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60*" />
+                <ColumnDefinition Width="40*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="MetadataLabel" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock>
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource DetailLabel}">
+                      <Setter Property="Text" Value="Rating:" />
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ShowMpaaRating}" Value="False">
+                          <Setter Property="Text" Value="Votes:" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,3">
+                  <Border BorderBrush="#777777" BorderThickness="1" Padding="4,0" Margin="0,0,14,0"
+                          Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}">
+                    <TextBlock FontSize="{x:Static type:Typography.RatingSize}" FontWeight="Bold" FontStyle="Italic" Text="{Binding Movie.Movie.rating, StringFormat='{}{0:0.0}/10'}" />
+                  </Border>
+                  <TextBlock VerticalAlignment="Center" Text="{Binding Movie.Movie.votes, StringFormat='{}{0:N0} votes'}" />
+                </StackPanel>
+                <TextBlock Grid.Row="1" Style="{StaticResource DetailLabel}" Text="Runtime:" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.RuntimeMinutes, StringFormat='{}{0} mins'}" />
+                <TextBlock Grid.Row="2" Style="{StaticResource DetailLabel}" Text="Resolution:" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource DetailValue}">
+                  <Run Text="{Binding SelectedFile.resolution, Mode=OneWay}" /><Run Text=" - " /><Run Text="{Binding SelectedFile.aspect_ratio, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Grid.Row="3" Style="{StaticResource DetailLabel}" Text="Filesize:" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding SelectedFile.filesize}" />
+                <TextBlock Grid.Row="4" Style="{StaticResource DetailLabel}" Text="CRF:" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding SelectedFile.crf}" />
+                <TextBlock Grid.Row="5" Style="{StaticResource DetailLabel}" Text="Audio Bitrate:" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding SelectedFile.audio_bitrate}" />
+                <TextBlock Grid.Row="6" Style="{StaticResource DetailLabel}" Text="Video Bitrate:" />
+                <TextBlock Grid.Row="6" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding SelectedFile.video_bitrate}" />
+                <TextBlock Grid.Row="7" Style="{StaticResource DetailLabel}" Text="Video Codec:" />
+                <TextBlock Grid.Row="7" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding VideoCodecDescription}" />
+                <TextBlock Grid.Row="8" Style="{StaticResource DetailLabel}" Text="Audio Format:" />
+                <TextBlock Grid.Row="8" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding AudioFormatDescription}" />
+                <TextBlock Grid.Row="9" Style="{StaticResource DetailLabel}" Text="Video Type:" />
+                <TextBlock Grid.Row="9" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding VideoTypeDescription}" />
+                <TextBlock Grid.Row="10" Style="{StaticResource DetailLabel}" Text="Audio Channel:" />
+                <TextBlock Grid.Row="10" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding AudioChannelDescription}" />
+                <TextBlock Grid.Row="11" Style="{StaticResource DetailLabel}" Text="FPS:" />
+                <TextBlock Grid.Row="11" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding FrameRateDescription}" />
+                <TextBlock Grid.Row="12" Style="{StaticResource DetailLabel}" Text="IMDB Link:" />
+                <TextBlock Grid.Row="12" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="0,5,0,3">
+                  <Hyperlink FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.LinkSize}" Command="{Binding OpenImdbCommand}">
+                    <Run Text="{Binding Movie.Movie.imdb_link, Mode=OneWay}" />
+                  </Hyperlink>
+                </TextBlock>
+              </Grid>
+
+              <Grid Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource DetailLabel}" Text="MPAA Rating:"
+                           Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}" />
+                <TextBlock Grid.Column="1" Style="{StaticResource DetailValue}" FontWeight="Bold" FontStyle="Italic" FontSize="{x:Static type:Typography.RatingSize}"
+                           Text="{Binding Movie.MpaaRatingDescription}"
+                           Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}" />
+                <TextBlock Grid.Row="1" Style="{StaticResource DetailLabel}" Text="Total Views:" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding ViewCount}" />
+                <TextBlock Grid.Row="2" Style="{StaticResource DetailLabel}" Text="Last View:" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding LastViewed}" />
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="2">
+                  <TextBlock Text="{Binding HistoryError}" TextWrapping="Wrap" />
+                  <ItemsControl ItemsSource="{Binding LastViewerImages}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Image Width="120" Height="120" Margin="0,0,6,6" Stretch="UniformToFill" Source="{Binding}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Grid>
+
+              <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="55,12,0,22">
+                <TextBlock Text="Category:" FontWeight="Bold" TextAlignment="Center" />
+                <TextBlock Text="{Binding Categories}" TextAlignment="Center" />
+              </StackPanel>
+              <Image Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" MaxWidth="170" MaxHeight="170" Stretch="Uniform"
+                     HorizontalAlignment="Right" VerticalAlignment="Top" d:Source="/Assets/MovieDetails/seal.png">
+                <Image.Style>
+                  <Style TargetType="Image">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Ownership}" Value="{x:Static enums:OwnershipType.DVD}">
+                        <Setter Property="Source" Value="/Assets/MovieDetails/seal_dvd.png" />
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Ownership}" Value="{x:Static enums:OwnershipType.BluRay}">
+                        <Setter Property="Source" Value="/Assets/MovieDetails/seal_bluray.png" />
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Ownership}" Value="{x:Static enums:OwnershipType._4K}">
+                        <Setter Property="Source" Value="/Assets/MovieDetails/seal_4k.png" />
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Image.Style>
+              </Image>
+
+              <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0" VerticalAlignment="Bottom">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="MetadataLabel" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Style="{StaticResource DetailLabel}" Text="Genres:" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.GenreList}" />
+                <TextBlock Grid.Row="1" Style="{StaticResource DetailLabel}" Text="Languages:" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.LanguageList}" />
+                <TextBlock Grid.Row="2" Style="{StaticResource DetailLabel}" Text="Cast:" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.ActorList}" />
+                <TextBlock Grid.Row="3" Style="{StaticResource DetailLabel}" Text="Directors:" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.DirectorList}" />
+                <TextBlock Grid.Row="4" Style="{StaticResource DetailLabel}" Text="Writers:" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding Movie.WriterList}" />
+              </Grid>
+            </Grid>
+          </Grid>
+          <StackPanel Margin="8,16,8,0">
+            <TextBlock FontWeight="Bold" Text="Summary:" Margin="0,0,0,2" />
+            <TextBlock FontSize="{x:Static type:Typography.BodySize}" TextWrapping="Wrap" Text="{Binding Movie.Summary}" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Grid Grid.Row="4" Margin="0,12,0,0">
+        <Button local:ControlBevel.Edge="Raised" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.ActionButtonSize}" FontWeight="Bold" Content="Play" mah:ControlsHelper.ContentCharacterCasing="Normal" MinWidth="110" MinHeight="40" Padding="16,5" HorizontalAlignment="Center" Command="{Binding PlayCommand}" />
+        <Button local:ControlBevel.Edge="Raised" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.ActionButtonSize}" FontWeight="Bold" Content="×" MinWidth="40" MinHeight="40" Padding="6,4" HorizontalAlignment="Right" AutomationProperties.Name="Close"
+                Command="{Binding CloseCommand}" />
+      </Grid>
+    </Grid>
+  </Border>
 </mahDialogs:CustomDialog>

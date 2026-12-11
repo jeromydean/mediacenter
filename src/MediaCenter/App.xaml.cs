@@ -15,20 +15,44 @@ public partial class App : System.Windows.Application
 {
   protected override void OnStartup(StartupEventArgs e)
   {
+    ScaleThemeFonts();
+
+    Resources[SystemParameters.MenuPopupAnimationKey] = System.Windows.Controls.Primitives.PopupAnimation.None;
+    Resources[SystemParameters.ComboBoxPopupAnimationKey] = System.Windows.Controls.Primitives.PopupAnimation.None;
+    Resources[SystemParameters.ToolTipPopupAnimationKey] = System.Windows.Controls.Primitives.PopupAnimation.None;
+
     ServiceCollection serviceCollection = new ServiceCollection();
     ConfigureServices(serviceCollection);
 
     IServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
 
     MainView mainView = serviceProvider.GetRequiredService<MainView>();
-    mainView.Show();
+    mainView.ShowOnPreferredMonitor();
+  }
+
+  private void ScaleThemeFonts()
+  {
+    var fontSizes = Resources.MergedDictionaries
+      .SelectMany(dictionary => dictionary.Keys.OfType<string>())
+      .Where(key => key.StartsWith("MahApps.Font.Size.", StringComparison.Ordinal))
+      .Distinct()
+      .ToArray();
+
+    foreach (var key in fontSizes)
+    {
+      if (Resources[key] is double fontSize)
+      {
+        var isButtonFont = key.StartsWith("MahApps.Font.Size.Button", StringComparison.Ordinal)
+                           || key == "MahApps.Font.Size.Dialog.Button";
+        Resources[key] = fontSize * (isButtonFont ? Typography.BUTTON_SCALE : Typography.TEXT_SCALE);
+      }
+    }
   }
 
   private static void ConfigureServices(IServiceCollection services)
   {
     services.AddTransient<IMovieService, MovieService>(_ => new MovieService(Settings.ContentImageFolderLocation, new UnitOfWorkProvider()));
-    //services.AddTransient<IMovieService, MovieService>(_ => new MovieService(@"C:\Users\user\source\repos\images"));
-
+    
     services.AddTransient<IUnitOfWorkProvider, UnitOfWorkProvider>();
 
     services.AddTransient<MainViewModel>();
@@ -44,6 +68,6 @@ public partial class App : System.Windows.Application
     services.AddSingleton<IViewService, ViewService>();
 
     //may need to make this lazy....  sometimes it takes a while to load
-    services.AddSingleton<IVLCProvider>(new VLCProvider());
+    services.AddSingleton<IVLCProvider, VLCProvider>();
   }
 }

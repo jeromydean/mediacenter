@@ -32,36 +32,20 @@
         <Setter.Value>
           <ControlTemplate
             TargetType="{x:Type mahDialogs:BaseMetroDialog}">
-            <ControlTemplate.Resources>
-              <Storyboard
-                x:Key="DialogShownStoryboard">
-                <DoubleAnimation
-                  AccelerationRatio=".9"
-                  BeginTime="0:0:0"
-                  Duration="0:0:0.2"
-                  Storyboard.TargetProperty="Opacity"
-                  To="1" />
-              </Storyboard>
-            </ControlTemplate.Resources>
             <Grid>
               <ContentPresenter Content="{TemplateBinding Content}" />
             </Grid>
-            <ControlTemplate.Triggers>
-              <EventTrigger RoutedEvent="Loaded">
-                <EventTrigger.Actions>
-                  <BeginStoryboard Storyboard="{StaticResource DialogShownStoryboard}" />
-                </EventTrigger.Actions>
-              </EventTrigger>
-            </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
     </Style>
   </mahDialogs:CustomDialog.Style>
-  <WindowsFormsHost
-    HorizontalAlignment="Stretch"
-    VerticalAlignment="Stretch">
-    <vlcWF:VideoView
-      x:Name="videoView" />
-  </WindowsFormsHost>
+  <Border Style="{StaticResource PopupOutline}">
+    <WindowsFormsHost
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch">
+      <vlcWF:VideoView
+        x:Name="videoView" />
+    </WindowsFormsHost>
+  </Border>
 </mahDialogs:CustomDialog>

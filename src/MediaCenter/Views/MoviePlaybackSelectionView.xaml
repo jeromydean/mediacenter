@@ -1,0 +1,75 @@
+<mah:MetroWindow
+  x:Class="MediaCenter.Views.MoviePlaybackSelectionView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:type="clr-namespace:MediaCenter"
+  xmlns:local="clr-namespace:MediaCenter.Views"
+  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+  WindowStartupLocation="CenterOwner"
+  WindowStyle="None"
+  WindowTransitionsEnabled="False"
+  ShowTitleBar="False"
+  ShowCloseButton="False"
+  ShowInTaskbar="False"
+  ResizeMode="NoResize"
+  SizeToContent="Height"
+  Width="760"
+  PreviewKeyDown="Selector_PreviewKeyDown">
+  <Border Style="{StaticResource PopupOutline}" Padding="4">
+    <DockPanel>
+      <TextBlock x:Name="SelectorHeading" DockPanel.Dock="Top" HorizontalAlignment="Center"
+                 FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.BodySize}" Margin="0,5,0,5" />
+      <Button x:Name="ContinueButton" Style="{StaticResource PlaybackPickerPlayButton}" DockPanel.Dock="Bottom" Content="Play"
+              IsDefault="True" Click="Continue_Click" />
+      <ListBox local:ControlBevel.Edge="Recessed" x:Name="Choices" Background="#000000" BorderBrush="#777777"
+               FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.BodySize}" Height="310"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible"
+               SelectionChanged="Choices_SelectionChanged">
+        <ListBox.Resources>
+          <ItemsPanelTemplate x:Key="ViewerPanel">
+            <UniformGrid Columns="6" />
+          </ItemsPanelTemplate>
+          <Style x:Key="ViewerTile" TargetType="ListBoxItem">
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Border x:Name="TileBorder" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                    <ContentPresenter />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsKeyboardFocused" Value="True">
+                      <Setter TargetName="TileBorder" Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+          <DataTemplate x:Key="ViewerTemplate">
+            <StackPanel Margin="3,0,3,2">
+              <Viewbox MaxWidth="267" StretchDirection="DownOnly">
+                <Grid Width="267" Height="246">
+                  <Image Stretch="UniformToFill" Source="{Binding Image}" />
+                  <Image Width="100" Height="92" Source="/Assets/MovieDetails/checked.png" IsHitTestVisible="False">
+                    <Image.Style>
+                      <Style TargetType="Image">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Image.Style>
+                  </Image>
+                </Grid>
+              </Viewbox>
+              <TextBlock Foreground="White" TextAlignment="Center" Margin="0,2,0,2"
+                         FontWeight="Bold" Text="{Binding Name}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.Resources>
+      </ListBox>
+    </DockPanel>
+  </Border>
+</mah:MetroWindow>

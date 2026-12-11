@@ -1,4 +1,4 @@
-﻿using LibVLCSharp.Shared;
+using LibVLCSharp.Shared;
 using MahApps.Metro.Controls.Dialogs;
 using MediaCenter.ViewModels;
 
@@ -13,8 +13,10 @@ namespace MediaCenter.Views
 
     private MediaPlayerControls? _playerControls;
     private bool _mediaEndReached;
+    private int _queueIndex;
 
     public MediaPlayerDialog(IVLCProvider vlcProvider)
+      : base(new MetroDialogSettings { AnimateShow = false, AnimateHide = false })
     {
       InitializeComponent();
       _vlcProvider = vlcProvider;
@@ -23,10 +25,9 @@ namespace MediaCenter.Views
     private void MediaPlayerDialog_Loaded(object sender, System.Windows.RoutedEventArgs e)
     {
       videoView.MediaPlayer = new MediaPlayer(_vlcProvider.Instance);
-      videoView.MediaPlayer.Play(new Media(_vlcProvider.Instance, ((MediaPlayerDialogViewModel)DataContext).MediaUri));
-      videoView.MediaPlayer.Position = ((MediaPlayerDialogViewModel)DataContext).Position;
       videoView.MediaPlayer.PositionChanged += MediaPlayer_PositionChanged;
       videoView.MediaPlayer.EndReached += MediaPlayer_EndReached;
+      videoView.MediaPlayer.EncounteredError += MediaPlayer_EncounteredError;
 
       System.Windows.Point videoViewLocation = PointToScreen(new System.Windows.Point(0, 0));
 
@@ -44,12 +45,66 @@ namespace MediaCenter.Views
       _playerControls.PausePlayPressed += _playerControls_PausePlayPressed;
       _playerControls.PositionChanged += _playerControls_PositionChanged;
       _playerControls.Show();
+      PlayQueuedMedia();
+    }
+
+    private void PlayQueuedMedia()
+    {
+      var queue = ((MediaPlayerDialogViewModel)DataContext).MediaQueue;
+      using var media = new Media(_vlcProvider.Instance, queue[_queueIndex]);
+
+      if (videoView.MediaPlayer?.Play(media) != true)
+      {
+        ShowPlaybackError();
+      }
     }
 
     private void MediaPlayer_EndReached(object? sender, EventArgs e)
     {
-      _mediaEndReached = true;
-      Dispatcher.BeginInvoke(() => _playerControls?.Close());
+      Dispatcher.BeginInvoke(() =>
+      {
+        if (_playerControls == null)
+        {
+          return;
+        }
+
+        var queue = ((MediaPlayerDialogViewModel)DataContext).MediaQueue;
+        _queueIndex++;
+
+        if (_queueIndex < queue.Count)
+        {
+          _playerControls.SetPosition(0);
+          PlayQueuedMedia();
+
+          return;
+        }
+
+        _mediaEndReached = true;
+        _playerControls.Close();
+      });
+    }
+
+    private void MediaPlayer_EncounteredError(object? sender, EventArgs e)
+    {
+      Dispatcher.BeginInvoke(ShowPlaybackError);
+    }
+
+    private void ShowPlaybackError()
+    {
+      if (_playerControls == null)
+      {
+        return;
+      }
+
+      var queue = ((MediaPlayerDialogViewModel)DataContext).MediaQueue;
+
+      if (_queueIndex >= queue.Count)
+      {
+        return;
+      }
+
+      PopupMessageView.ShowMessage("Playback error", $"VLC could not play {queue[_queueIndex].LocalPath}.", _playerControls);
+      _playerControls?.Close();
     }
 
     private void MediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
@@ -103,7 +158,14 @@ namespace MediaCenter.Views
         ? 0f
         : videoView?.MediaPlayer?.Position ?? 0f;
 
-      videoView?.MediaPlayer?.Stop();
+      if (videoView?.MediaPlayer is { } player)
+      {
+        player.EndReached -= MediaPlayer_EndReached;
+        player.EncounteredError -= MediaPlayer_EncounteredError;
+        player.PositionChanged -= MediaPlayer_PositionChanged;
+        player.Stop();
+      }
+
       videoView?.MediaPlayer?.Dispose();
       videoView?.Dispose();
 

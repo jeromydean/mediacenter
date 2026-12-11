@@ -64,38 +64,42 @@
     <mah:FlyoutsControl>
       <mah:Flyout
         x:Name="windowControls"
+        AreAnimationsEnabled="False"
         Width="{Binding ElementName=viewerGrid, Path=ActualWidth}"
         Position="Top"
         ClosingFinished="windowControls_ClosingFinished"
         Opacity=".5"
         AutoCloseInterval="1000"
         MouseLeave="windowControls_MouseLeave">
-        <Grid
-          HorizontalAlignment="Stretch"
-          VerticalAlignment="Stretch"
-          ShowGridLines="False">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-          </Grid.RowDefinitions>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <Button
-            Grid.Row="0"
-            Grid.Column="1"
-            Width="35"
-            Height="35"
-            HorizontalContentAlignment="Center"
-            Style="{DynamicResource MahApps.Styles.Button.Circle}"
-            Click="Close_Click"
-            IsCancel="True">
-            <iconPacks:PackIconMaterial Kind="ExitToApp" />
-          </Button>
-        </Grid>
+        <Border Style="{StaticResource PopupOutline}">
+          <Grid
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            ShowGridLines="False">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button local:ControlBevel.Edge="RaisedRound"
+              Grid.Row="0"
+              Grid.Column="1"
+              Width="35"
+              Height="35"
+              HorizontalContentAlignment="Center"
+              Style="{DynamicResource MahApps.Styles.Button.Circle}"
+              Click="Close_Click"
+              IsCancel="True">
+              <iconPacks:PackIconMaterial Kind="ExitToApp" />
+            </Button>
+          </Grid>
+        </Border>
       </mah:Flyout>
       <mah:Flyout
         x:Name="viewerControls"
+        AreAnimationsEnabled="False"
         Width="{Binding ElementName=viewerGrid, Path=ActualWidth}"
         Position="Bottom"
         ClosingFinished="viewerControls_ClosingFinished"
@@ -103,75 +107,77 @@
         Opacity=".5"
         AutoCloseInterval="1000"
         MouseLeave="viewerControls_MouseLeave">
-        <Grid
-          HorizontalAlignment="Stretch"
-          VerticalAlignment="Stretch"
-          ShowGridLines="False">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="35" />
-            <RowDefinition Height="*" />
-          </Grid.RowDefinitions>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="1*" />
-          </Grid.ColumnDefinitions>
-          <StackPanel
-            Orientation="Horizontal"
-            Grid.Row="0"
-            Grid.Column="0"
-            Grid.ColumnSpan="3"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center">
-            <Slider
-              Style="{DynamicResource MahApps.Styles.Slider.Flat}"
-              Width="800"
-              SmallChange=".01"
-              LargeChange=".05"
-              Minimum="0"
-              Maximum="1"
-              Value="{Binding Position}" />
-            <Label>
-              <Label.Content>
-                <MultiBinding Converter="{StaticResource MediaTimeConverter}">
-                  <Binding Path="Length" />
-                  <Binding Path="Position" />
-                </MultiBinding>
-              </Label.Content>
-            </Label>
-          </StackPanel>
-          <StackPanel
-            Grid.Row="1"
-            Grid.Column="1"
-            Orientation="Horizontal">
-            <Button
-              Width="35"
-              Height="35"
-              HorizontalContentAlignment="Center"
-              Style="{DynamicResource MahApps.Styles.Button.Circle}">
-              <iconPacks:PackIconMaterial Kind="Rewind" />
-            </Button>
-            <Button
+        <Border Style="{StaticResource PopupOutline}">
+          <Grid
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            ShowGridLines="False">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="35" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="1*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel
+              Orientation="Horizontal"
               Grid.Row="0"
+              Grid.Column="0"
+              Grid.ColumnSpan="3"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+              <Slider
+                Style="{DynamicResource MahApps.Styles.Slider.Flat}"
+                Width="800"
+                SmallChange=".01"
+                LargeChange=".05"
+                Minimum="0"
+                Maximum="1"
+                Value="{Binding Position}" />
+              <Label>
+                <Label.Content>
+                  <MultiBinding Converter="{StaticResource MediaTimeConverter}">
+                    <Binding Path="Length" />
+                    <Binding Path="Position" />
+                  </MultiBinding>
+                </Label.Content>
+              </Label>
+            </StackPanel>
+            <StackPanel
+              Grid.Row="1"
               Grid.Column="1"
-              Width="35"
-              Height="35"
-              HorizontalContentAlignment="Center"
-              Margin="150,0,150,0"
-              Style="{DynamicResource MahApps.Styles.Button.Circle}"
-              IsDefault="True"
-              Click="PausePlay_Click">
-              <iconPacks:PackIconMaterial Kind="PlayPause" />
-            </Button>
-            <Button
-              Width="35"
-              Height="35"
-              HorizontalContentAlignment="Center"
-              Style="{DynamicResource MahApps.Styles.Button.Circle}">
-              <iconPacks:PackIconMaterial Kind="FastForward" />
-            </Button>
-          </StackPanel>
-        </Grid>
+              Orientation="Horizontal">
+              <Button local:ControlBevel.Edge="RaisedRound"
+                Width="35"
+                Height="35"
+                HorizontalContentAlignment="Center"
+                Style="{DynamicResource MahApps.Styles.Button.Circle}">
+                <iconPacks:PackIconMaterial Kind="Rewind" />
+              </Button>
+              <Button local:ControlBevel.Edge="RaisedRound"
+                Grid.Row="0"
+                Grid.Column="1"
+                Width="35"
+                Height="35"
+                HorizontalContentAlignment="Center"
+                Margin="150,0,150,0"
+                Style="{DynamicResource MahApps.Styles.Button.Circle}"
+                IsDefault="True"
+                Click="PausePlay_Click">
+                <iconPacks:PackIconMaterial Kind="PlayPause" />
+              </Button>
+              <Button local:ControlBevel.Edge="RaisedRound"
+                Width="35"
+                Height="35"
+                HorizontalContentAlignment="Center"
+                Style="{DynamicResource MahApps.Styles.Button.Circle}">
+                <iconPacks:PackIconMaterial Kind="FastForward" />
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
       </mah:Flyout>
     </mah:FlyoutsControl>
   </Grid>
