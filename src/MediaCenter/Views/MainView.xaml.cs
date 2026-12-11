@@ -8,6 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using System.Windows.Media;
 using ScrollBar = System.Windows.Controls.Primitives.ScrollBar;
+using MenuItem = System.Windows.Controls.MenuItem;
 using MediaCenter.Common.Models;
 using MahApps.Metro.Controls;
 using MediaCenter.ViewModels;
