@@ -1,0 +1,29 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.EditTvSeriesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Edit TV Series">
+  <!-- MovieViewerCore's EditTVSeries form (1248×1323 designer pixels). Its grid is editable; only Position and Custom Season Label are saved. -->
+  <Canvas x:Name="Root" Width="1248" Height="1323">
+    <TextBlock Canvas.Left="119" Canvas.Top="12" Style="{StaticResource MvcHeading}" Text="Series Title:" />
+    <TextBox x:Name="SeriesTitleBox" Canvas.Left="328" Canvas.Top="9" Width="719" Height="34" Style="{StaticResource MvcTextBox}" IsReadOnly="True"
+             FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="23.75" FontWeight="Bold" />
+
+    <Button Canvas.Left="3" Canvas.Top="62" Width="100" Height="62" Style="{StaticResource MvcLargeFormButton}" Content="Auto" Click="Auto_Click" />
+    <Button Canvas.Left="7" Canvas.Top="608" Width="100" Height="62" Style="{StaticResource MvcLargeFormButton}" Content="Up" Click="Up_Click" />
+    <Button Canvas.Left="7" Canvas.Top="761" Width="100" Height="62" Style="{StaticResource MvcLargeFormButton}" Content="Down" Click="Down_Click" />
+
+    <DataGrid x:Name="SeasonsGrid" Canvas.Left="111" Canvas.Top="62" Width="1123" Height="1181" Style="{StaticResource MvcGrid}" IsReadOnly="False">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Position" Width="80" Binding="{Binding Position, UpdateSourceTrigger=LostFocus}" />
+        <DataGridTextColumn Header="Season Label" Width="470" Binding="{Binding Label, Mode=OneWay}" />
+        <DataGridTextColumn Header="Custom Season Label" Width="500" Binding="{Binding CustomLabel, UpdateSourceTrigger=LostFocus}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Button Canvas.Left="535" Canvas.Top="1254" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Save" Click="Save_Click" />
+    <Button Canvas.Left="685" Canvas.Top="1254" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Cancel" Click="Cancel_Click" />
+  </Canvas>
+</local:MvcDialog>

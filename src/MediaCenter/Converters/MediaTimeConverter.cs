@@ -13,6 +13,7 @@ namespace MediaCenter.Converters
       {
         return TimeSpan.FromMilliseconds(length * position).ToString(@"hh\:mm\:ss");
       }
+
       return string.Empty;
     }
 

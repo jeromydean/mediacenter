@@ -1,0 +1,28 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ManageTvSeriesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Manage TV Series">
+  <!-- MovieViewerCore's ManageTVSeries form (704×1325 designer pixels). -->
+  <Canvas x:Name="Root" Width="704" Height="1325">
+    <CheckBox x:Name="MissingPositionBox" Canvas.Left="16" Canvas.Top="18" FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="16.25"
+              Content="only show TV Shows missing position" Click="Filter_Click" />
+    <CheckBox x:Name="MissingLabelBox" Canvas.Left="16" Canvas.Top="58" FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="16.25"
+              Content="only show TV Shows missing custom labels" Click="Filter_Click" />
+    <Button Canvas.Left="400" Canvas.Top="5" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Edit" Click="Edit_Click" />
+
+    <TextBlock Canvas.Left="392" Canvas.Top="81" Style="{StaticResource MvcHeading}" Text="Series" />
+
+    <DataGrid x:Name="SeriesGrid" Canvas.Left="4" Canvas.Top="125" Width="672" Height="1126" Style="{StaticResource MvcGrid}"
+              MouseDoubleClick="SeriesGrid_MouseDoubleClick">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Series Title" Width="600" Binding="{Binding Title}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock x:Name="SeriesCount" Canvas.Left="40" Canvas.Top="1260" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="267" Canvas.Top="1255" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Close" Click="Close_Click" />
+  </Canvas>
+</local:MvcDialog>

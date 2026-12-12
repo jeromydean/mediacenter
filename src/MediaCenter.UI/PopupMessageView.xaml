@@ -1,0 +1,24 @@
+<Window
+  x:Class="MediaCenter.UI.PopupMessageView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:type="clr-namespace:MediaCenter.UI"
+  WindowStyle="None"
+  WindowStartupLocation="CenterOwner"
+  ShowInTaskbar="False"
+  ResizeMode="NoResize"
+  SizeToContent="Height"
+  Width="520"
+  PreviewKeyDown="Popup_PreviewKeyDown"
+  Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
+  <Border Style="{StaticResource PopupOutline}" Padding="20">
+    <StackPanel TextElement.Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}">
+      <TextBlock x:Name="Heading" TextWrapping="Wrap" FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.BodySize}" FontWeight="Bold" Margin="0,0,0,12" />
+      <TextBlock x:Name="Message" TextWrapping="Wrap" FontSize="{x:Static type:Typography.MessageSize}" />
+      <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+        <Button x:Name="AcceptButton" Style="{StaticResource PromptActionButton}" IsDefault="True" Click="Accept_Click" />
+        <Button x:Name="CancelButton" Style="{StaticResource PromptActionButton}" Content="No" IsCancel="True" Margin="12,0,0,0" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

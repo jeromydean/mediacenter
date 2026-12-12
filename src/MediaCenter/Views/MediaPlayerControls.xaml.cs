@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {
@@ -56,9 +57,11 @@ namespace MediaCenter.Views
         }
       }
     }
+
     public MediaPlayerControls()
     {
       InitializeComponent();
+      SourceInitialized += PopupWindowTransitions.Disable;
     }
 
     public void SetPosition(float position)

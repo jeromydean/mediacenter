@@ -1,0 +1,12 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.SelectContentTypeWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="">
+  <!-- MovieViewerCore's SelectMovieOrTVShow form (416×293 designer pixels), tightened to a 30-pixel margin around its buttons. -->
+  <Canvas x:Name="Root" Width="321" Height="103">
+    <Button Canvas.Left="30" Canvas.Top="30" Width="100" Height="43" Style="{StaticResource MvcFormButton}" Content="Movies" Click="Movies_Click" />
+    <Button Canvas.Left="160" Canvas.Top="30" Width="131" Height="43" Style="{StaticResource MvcFormButton}" Content="TV Shows" Click="TvShows_Click" />
+  </Canvas>
+</local:MvcDialog>

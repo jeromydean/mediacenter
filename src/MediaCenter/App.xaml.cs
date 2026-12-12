@@ -2,6 +2,7 @@
 using MahApps.Metro.Controls.Dialogs;
 using MediaCenter.DataAccess.Services;
 using MediaCenter.Services;
+using MediaCenter.UI;
 using MediaCenter.ViewModels;
 using MediaCenter.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,19 +16,22 @@ public partial class App : System.Windows.Application
 {
   protected override void OnStartup(StartupEventArgs e)
   {
+    ThemeResources.Apply(this);
+
     ServiceCollection serviceCollection = new ServiceCollection();
     ConfigureServices(serviceCollection);
 
     IServiceProvider serviceProvider = serviceCollection.BuildServiceProvider();
 
     MainView mainView = serviceProvider.GetRequiredService<MainView>();
-    mainView.Show();
+    mainView.ShowOnPreferredMonitor();
   }
 
   private static void ConfigureServices(IServiceCollection services)
   {
-    services.AddTransient<IMovieService, MovieService>(_ => new MovieService(Settings.ContentImageFolderLocation));
-    //services.AddTransient<IMovieService, MovieService>(_ => new MovieService(@"C:\Users\user\source\repos\images"));
+    services.AddTransient<IMovieService, MovieService>(_ => new MovieService(Settings.ContentImageFolderLocation, new UnitOfWorkProvider()));
+    
+    services.AddTransient<IUnitOfWorkProvider, UnitOfWorkProvider>();
 
     services.AddTransient<MainViewModel>();
     services.AddTransient<MainView>();
@@ -42,6 +46,6 @@ public partial class App : System.Windows.Application
     services.AddSingleton<IViewService, ViewService>();
 
     //may need to make this lazy....  sometimes it takes a while to load
-    services.AddSingleton<IVLCProvider>(new VLCProvider());
+    services.AddSingleton<IVLCProvider, VLCProvider>();
   }
 }
