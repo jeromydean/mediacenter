@@ -13,7 +13,6 @@ namespace MediaCenter.Utilities
     public IReadOnlyList<string> TvShowFolders { get; init; } = [];
     public IReadOnlyList<string> RipTypes { get; init; } = [];
     public IReadOnlyList<string> VideoExtensions { get; init; } = [];
-    public bool UseApi { get; init; }
     public string ImdbApiKey { get; init; } = string.Empty;
 
     public static UtilitiesSettings Load()
@@ -33,7 +32,6 @@ namespace MediaCenter.Utilities
         TvShowFolders = SplitList(Read("TVShowFolders")),
         RipTypes = SplitList(Read("RipTypes")),
         VideoExtensions = SplitList(Read("VideoExtensions")),
-        UseApi = Convert.ToBoolean(Read("UseAPI")),
         ImdbApiKey = settings["ImdbApiKey"]?.Value ?? string.Empty
       };
     }

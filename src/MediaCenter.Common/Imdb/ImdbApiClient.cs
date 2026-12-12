@@ -44,7 +44,7 @@ namespace MediaCenter.Common.Imdb
     /// <summary>
     /// "http://www.imdb.com/title/tt0061452/" (or https) becomes "tt0061452", as MovieViewerCore did.
     /// </summary>
-    internal static string ToTitleId(string imdbLink)
+    public static string ToTitleId(string imdbLink)
     {
       return Regex.Replace(imdbLink, "https", "http").Replace("http://www.imdb.com/title/", "").Replace("/", "");
     }

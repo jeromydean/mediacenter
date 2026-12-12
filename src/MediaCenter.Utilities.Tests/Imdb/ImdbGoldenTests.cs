@@ -15,11 +15,6 @@ namespace MediaCenter.Utilities.Tests.Imdb
       return new TheoryData<string>(Golden.ReadJson<List<ApiRecord>>("imdb-api-mapping.json").Select(record => record.Name));
     }
 
-    public static TheoryData<string> ScraperCases()
-    {
-      return new TheoryData<string>(Golden.ReadJson<List<ScraperRecord>>("imdb-page-scraper.json").Select(record => record.Name));
-    }
-
     [Theory]
     [MemberData(nameof(ApiCases))]
     public void ApiMappingMatchesMovieViewerCore(string caseName)
@@ -35,32 +30,6 @@ namespace MediaCenter.Utilities.Tests.Imdb
       var errorText = ImdbApiMapper.Fill(content, JsonSerializer.Deserialize<ImdbTitleDetails>(record.Json, API_JSON));
 
       Assert.Equal(record.ErrorText, errorText);
-      AssertSnapshot(record.Result, content);
-    }
-
-    [Theory]
-    [MemberData(nameof(ScraperCases))]
-    public void PageScraperMatchesMovieViewerCore(string caseName)
-    {
-      using var culture = Golden.UseRecordingCulture();
-      var record = Golden.ReadJson<List<ScraperRecord>>("imdb-page-scraper.json").Single(candidate => candidate.Name == caseName);
-      var content = new ContentEdit
-      {
-        ContentType = record.IsTv ? ContentType.TVShows : ContentType.Movies,
-        Year = record.InputYear
-      };
-      string? error = null;
-
-      try
-      {
-        ImdbPageScraper.FillFromPage(content, record.Html);
-      }
-      catch (Exception caught)
-      {
-        error = $"{caught.GetType().FullName}: {caught.Message}";
-      }
-
-      Assert.Equal(record.Error, error);
       AssertSnapshot(record.Result, content);
     }
 
@@ -83,16 +52,6 @@ namespace MediaCenter.Utilities.Tests.Imdb
       ImdbApiMapper.Fill(content, new ImdbTitleDetails { RuntimeMinutes = 60 });
 
       Assert.Equal(60, content.Runtime);
-    }
-
-    [Fact]
-    public void TvShowWithNoPageRuntimeUsesTheFirstEpisode()
-    {
-      var content = new ContentEdit { ContentType = ContentType.TVShows, FirstEpisodeRuntime = 44 };
-
-      ImdbPageScraper.FillFromPage(content, "<html><title>Some Show (TV Series 1999– ) - IMDb</title></html>");
-
-      Assert.Equal(44, content.Runtime);
     }
 
     [Theory]
@@ -122,7 +81,5 @@ namespace MediaCenter.Utilities.Tests.Imdb
     private sealed record Snapshot(string? Title, long Year, long Runtime, long MpaaRating, decimal Rating, long Votes, List<long> Genres, List<long> Languages, List<string> Cast, List<string> Directors, List<string> Writers, string? Summary);
 
     private sealed record ApiRecord(string Name, bool IsTv, long ExistingRuntime, string Json, Snapshot Result, string ErrorText);
-
-    private sealed record ScraperRecord(string Name, bool IsTv, long InputYear, string Html, Snapshot Result, string? Error);
   }
 }

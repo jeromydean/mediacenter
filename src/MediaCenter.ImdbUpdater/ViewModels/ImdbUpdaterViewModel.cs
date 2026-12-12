@@ -60,6 +60,9 @@ namespace MediaCenter.ImdbUpdater.ViewModels
     private string _timeRemainingText = "Time Remaining: 000 days, 00 hours, 00 mins, 00 secs";
 
     [ObservableProperty]
+    private string _statusText = string.Empty;
+
+    [ObservableProperty]
     private bool _isRunning;
 
     [ObservableProperty]
@@ -127,6 +130,7 @@ namespace MediaCenter.ImdbUpdater.ViewModels
           RunStopReason.NothingDue => "Nothing due",
           RunStopReason.RunLimitDone => "Run limit reached",
           RunStopReason.TooManyFailures => "Too many failures",
+          RunStopReason.DatasetsDone => "All titles updated",
           _ => string.Empty
         };
       }
@@ -158,7 +162,9 @@ namespace MediaCenter.ImdbUpdater.ViewModels
       NewRatingText = string.Format("New Rating: {0:0.0}/10", runner.NewRating);
       NewVotesText = string.Format("Votes: {0:n0}", runner.NewVotes);
       MpaaRatingText = string.Format("MPAA Rating: {0}", MovieModel.GetDescription(runner.MpaaRating));
-      MpaaFailedText = string.IsNullOrWhiteSpace(runner.MpaaFailure) ? string.Empty : string.Format("MPAA Failed: {0}", runner.MpaaFailure);
+      // Only MovieViewerCore's page scraping reported an unrecognized MPAA rating; page scraping was removed (D1).
+      MpaaFailedText = string.Empty;
+      StatusText = runner.Status;
       CompletedCountText = string.Format("Completed Count: {0:n0}", runner.CompletedCount);
       QueueCountText = string.Format("Queue Count: {0:n0}", runner.Queue.Count);
       NextInText = string.Format("Next in: {0} mins, {1} secs", secondsBeforeNext / 60, secondsBeforeNext % 60);

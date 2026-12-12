@@ -20,7 +20,6 @@ namespace MediaCenter.ImdbUpdater.Tests
     public List<TimeSpan> Delays { get; } = [];
     public List<string> Requests { get; } = [];
     public Func<string, ImdbTitleDetails?> Api { get; set; } = _ => Details();
-    public Func<string, string> Page { get; set; } = _ => string.Empty;
     public Action? OnDelay { get; set; }
 
     public static ImdbTitleDetails Details(double? rating = 7.5, int? votes = 1234, string[]? directors = null, string[]? writers = null)
@@ -82,8 +81,11 @@ namespace MediaCenter.ImdbUpdater.Tests
       return Task.FromResult(fresh);
     }
 
+    public Action<ContentEdit>? OnSave { get; set; }
+
     public Task SaveAsync(ContentEdit content)
     {
+      OnSave?.Invoke(content);
       Saved.Add(content);
 
       return Task.CompletedTask;
@@ -101,11 +103,15 @@ namespace MediaCenter.ImdbUpdater.Tests
       return PendingApiCall ?? Task.FromResult(Api(imdbLink));
     }
 
-    public Task<string> GetPageAsync(string imdbLink)
-    {
-      Requests.Add(imdbLink);
+    public ImdbDatasetData Datasets { get; set; } = new();
+    public List<(string[] TitleIds, string[] MissingCrew)> DatasetLoads { get; } = [];
 
-      return Task.FromResult(Page(imdbLink));
+    public Task<ImdbDatasetData> LoadDatasetsAsync(IReadOnlyCollection<string> titleIds, IReadOnlyCollection<string> titleIdsMissingCrew, IProgress<string> status, CancellationToken cancellationToken)
+    {
+      DatasetLoads.Add((titleIds.ToArray(), titleIdsMissingCrew.ToArray()));
+      status.Report("Reading title.ratings.tsv.gz...");
+
+      return Task.FromResult(Datasets);
     }
 
     public Task DelayAsync(TimeSpan delay, CancellationToken cancellationToken)

@@ -11,8 +11,6 @@ namespace MediaCenter.ImdbUpdater.Tests
     {
       return new ImdbUpdaterSettings
       {
-        MinMinutesBetweenImdbCalls = 1,
-        MaxMinutesBetweenImdbCalls = 3,
         SecondsBetweenApiCalls = 120,
         OnlyUpdateNewRelease = newReleaseOnly,
         UseApi = useApi,
@@ -243,21 +241,6 @@ namespace MediaCenter.ImdbUpdater.Tests
     }
 
     [Fact]
-    public async Task PageScrapingFillsAMissingMpaaRatingForMovies()
-    {
-      const string PAGE = "\"AggregateRating\",\"ratingValue\":7}, \"ratingCount\":12345, \"contentRating\":\"PG-13\",";
-      var backend = new FakeBackend { Page = _ => PAGE };
-      var movie = backend.AddMovie("Scraped.2001", 100);
-
-      await Run(backend, Settings(useApi: false, maxItems: 1));
-
-      Assert.Equal([movie.Content], backend.Saved);
-      Assert.Equal(7.0m, movie.Content.Rating);
-      Assert.Equal(12345, movie.Content.Votes);
-      Assert.Equal(MPAARating.PG13, movie.Content.MpaaRating);
-    }
-
-    [Fact]
     public async Task ApiPathLeavesTheMpaaRatingAlone()
     {
       var backend = new FakeBackend();
@@ -266,19 +249,6 @@ namespace MediaCenter.ImdbUpdater.Tests
       await Run(backend, Settings(maxItems: 1));
 
       Assert.Equal(MPAARating.None, movie.Content.MpaaRating);
-    }
-
-    [Fact]
-    public async Task PageScrapingWaitsBetweenOneAndThreeMinutes()
-    {
-      const string PAGE = "\"AggregateRating\",\"ratingValue\":7}, \"ratingCount\":12345,";
-      var backend = new FakeBackend { Page = _ => PAGE };
-      backend.AddMovie("First.2001", 100);
-      backend.AddMovie("Second.2002", 100);
-
-      await Run(backend, Settings(useApi: false));
-
-      Assert.All(backend.Delays, delay => Assert.InRange(delay.TotalSeconds, 60, 179));
     }
   }
 }

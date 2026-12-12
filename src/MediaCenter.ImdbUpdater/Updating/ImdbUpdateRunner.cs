@@ -10,14 +10,17 @@ namespace MediaCenter.ImdbUpdater.Updating
     Stopped,
     TooManyFailures,
     NothingDue,
-    RunLimitDone
+    RunLimitDone,
+    DatasetsDone
   }
 
   /// <summary>
   /// MovieViewerCore's AutoIMDBVoteUpdater.Run as an async loop. Started from the UI thread, so every await resumes there and
-  /// the window reads these properties without locking. Same steps, counting, re-queueing, waits and log text as MovieViewerCore,
-  /// with the decided changes: an empty queue ends the run (3a), HTTP errors are logged as one line (3b), MaxItemsPerRun
-  /// (decision 10), and cancellation stops the wait at once (7).
+  /// the window reads these properties without locking.
+  /// API runs (UseAPI=True): MovieViewerCore's steps, counting, re-queueing, waits and log text, with the decided changes: an
+  /// empty queue ends the run (3a), HTTP errors are logged as one line (3b), MaxItemsPerRun (10), Stop ends the run at once (7).
+  /// Datasets runs (UseAPI=False, replacing page scraping, D1): one pass over every title with a link, using IMDb's data files
+  /// (D2–D7), with no waits; a title missing from the ratings file is logged and skipped without counting as a failure (D4).
   /// </summary>
   public sealed class ImdbUpdateRunner
   {
@@ -29,6 +32,7 @@ namespace MediaCenter.ImdbUpdater.Updating
     private readonly Random _random;
     private int _lastLoggedCompletedCount;
     private CancellationToken _cancellationToken;
+    private ImdbDatasetData? _datasets;
 
     public ImdbUpdateRunner(IImdbUpdaterBackend backend, ImdbUpdaterSettings settings, Random? random = null)
     {
@@ -41,48 +45,57 @@ namespace MediaCenter.ImdbUpdater.Updating
     public int FailureCount { get; private set; }
     public int FailureCountInRow { get; private set; }
     public int CompletedCount { get; private set; }
+    public int SkippedCount { get; private set; }
     public string CurrentTitle { get; private set; } = string.Empty;
     public decimal OldRating { get; private set; }
     public long OldVotes { get; private set; }
     public decimal NewRating { get; private set; }
     public long NewVotes { get; private set; }
     public MPAARating MpaaRating { get; private set; } = MPAARating.None;
-    public string MpaaFailure { get; private set; } = string.Empty;
     public DateTime StartTime { get; private set; }
     public DateTime NextCallAt { get; private set; }
     public TimeSpan? AverageTimeBetween { get; private set; }
     public TimeSpan? TimeRemaining { get; private set; }
     public List<ContentEdit> Queue { get; private set; } = [];
 
+    /// <summary>
+    /// Datasets runs: what is being downloaded or read (D6); empty otherwise.
+    /// </summary>
+    public string Status { get; private set; } = string.Empty;
+
     public async Task<RunStopReason> RunAsync(CancellationToken cancellationToken)
     {
       _cancellationToken = cancellationToken;
+      _datasets = null;
       StartTime = _backend.Now;
       IsRunning = true;
       FailureCount = 0;
       FailureCountInRow = 0;
       CompletedCount = 0;
+      SkippedCount = 0;
       _lastLoggedCompletedCount = 0;
       AverageTimeBetween = null;
       TimeRemaining = null;
+      Status = string.Empty;
 
       try
       {
-        return await RunPassesAsync(cancellationToken);
+        return _settings.UseApi ? await RunApiPassesAsync(cancellationToken) : await RunDatasetsAsync(cancellationToken);
       }
       catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
       {
-        // Stop or Close while loading the queue or waiting on IMDb (decision 7).
+        // Stop or Close while loading the queue, downloading, or waiting on IMDb (decision 7).
         return RunStopReason.Stopped;
       }
       finally
       {
         IsRunning = false;
         NextCallAt = default;
+        Status = string.Empty;
       }
     }
 
-    private async Task<RunStopReason> RunPassesAsync(CancellationToken cancellationToken)
+    private async Task<RunStopReason> RunApiPassesAsync(CancellationToken cancellationToken)
     {
       while (FailureCountInRow < MAX_FAILURES_IN_ROW && !cancellationToken.IsCancellationRequested)
       {
@@ -112,7 +125,7 @@ namespace MediaCenter.ImdbUpdater.Updating
             break;
           }
 
-          var seconds = _settings.UseApi ? _settings.SecondsBetweenApiCalls : _random.Next(_settings.MinMinutesBetweenImdbCalls * 60, _settings.MaxMinutesBetweenImdbCalls * 60);
+          var seconds = _settings.SecondsBetweenApiCalls;
           NextCallAt = _backend.Now.AddSeconds(seconds);
 
           try
@@ -141,6 +154,47 @@ namespace MediaCenter.ImdbUpdater.Updating
       return cancellationToken.IsCancellationRequested ? RunStopReason.Stopped : RunStopReason.TooManyFailures;
     }
 
+    /// <summary>
+    /// One pass over every title with a link (D2): no waits, and the run ends with the queue.
+    /// </summary>
+    private async Task<RunStopReason> RunDatasetsAsync(CancellationToken cancellationToken)
+    {
+      CurrentTitle = string.Empty;
+      Queue = await BuildQueueAsync();
+
+      if (Queue.Count == 0)
+      {
+        return RunStopReason.NothingDue;
+      }
+
+      var titleIds = Queue.Select(TitleId).Distinct().ToArray();
+      var titleIdsMissingCrew = Queue.Where(content => content.Directors.Count == 0 || content.Writers.Count == 0).Select(TitleId).Distinct().ToArray();
+      var status = new Progress<string>(text => Status = text);
+      _datasets = await _backend.LoadDatasetsAsync(titleIds, titleIdsMissingCrew, status, cancellationToken);
+      Status = string.Empty;
+
+      while (Queue.Count > 0 && !cancellationToken.IsCancellationRequested)
+      {
+        await UpdateNextAsync();
+
+        if (FailureCountInRow == MAX_FAILURES_IN_ROW)
+        {
+          return RunStopReason.TooManyFailures;
+        }
+
+        // Decision D8: an optional pause between titles; none after the last one.
+        if (Queue.Count > 0
+            && _settings.SecondsBetweenDatasetUpdates > 0)
+        {
+          var seconds = _settings.SecondsBetweenDatasetUpdates;
+          NextCallAt = _backend.Now.AddSeconds(seconds);
+          await _backend.DelayAsync(TimeSpan.FromSeconds(seconds), cancellationToken);
+        }
+      }
+
+      return cancellationToken.IsCancellationRequested ? RunStopReason.Stopped : RunStopReason.DatasetsDone;
+    }
+
     private async Task<List<ContentEdit>> BuildQueueAsync()
     {
       var now = _backend.Now;
@@ -149,9 +203,10 @@ namespace MediaCenter.ImdbUpdater.Updating
       var tvShows = candidates.Where(candidate => candidate.Content.ContentType == ContentType.TVShows);
       var due = new List<ImdbUpdateCandidate>();
 
+      // Datasets runs take every title (D2); API runs only those not updated for UpdateOlderThanXXDays.
       bool IsDue(ImdbUpdateCandidate candidate)
       {
-        return candidate.LastUpdated.AddDays(_settings.UpdateOlderThanDays) < now;
+        return !_settings.UseApi || candidate.LastUpdated.AddDays(_settings.UpdateOlderThanDays) < now;
       }
 
       if (_settings.OnlyUpdateNewRelease)
@@ -165,6 +220,11 @@ namespace MediaCenter.ImdbUpdater.Updating
       }
 
       due.RemoveAll(candidate => string.IsNullOrWhiteSpace(candidate.Content.ImdbLink));
+
+      if (!_settings.UseApi)
+      {
+        return due.Select(candidate => candidate.Content).ToList();
+      }
 
       if (_settings.MaxItemsPerRun > 0)
       {
@@ -197,7 +257,7 @@ namespace MediaCenter.ImdbUpdater.Updating
         }
         else
         {
-          await UpdateFromPageAsync(content);
+          await UpdateFromDatasetsAsync(content);
         }
       }
       catch (OperationCanceledException) when (_cancellationToken.IsCancellationRequested)
@@ -262,28 +322,51 @@ namespace MediaCenter.ImdbUpdater.Updating
       }
     }
 
-    private async Task UpdateFromPageAsync(ContentEdit content)
+    private async Task UpdateFromDatasetsAsync(ContentEdit content)
     {
-      var imdbText = await _backend.GetPageAsync(content.ImdbLink ?? string.Empty).WaitAsync(_cancellationToken);
+      var link = content.ImdbLink ?? string.Empty;
+      var titleId = TitleId(content);
 
-      if (string.IsNullOrEmpty(imdbText))
+      // D4: not in the ratings file (unrated, or a wrong link): logged and skipped, not a failure.
+      if (_datasets == null
+          || !_datasets.Ratings.TryGetValue(titleId, out var rating))
       {
-        FailureCount++;
-        FailureCountInRow++;
+        SkippedCount++;
+        LogFailure(link, "not in IMDb ratings dataset.");
 
         return;
       }
 
       var currentCount = FailureCount;
+      content.Rating = rating.Rating;
+      content.Votes = rating.Votes;
 
-      FailureCount += ImdbVoteUpdates.ReadRating(content, imdbText);
-      FailureCount += ImdbVoteUpdates.ReadVotes(content, imdbText);
+      // Titles follow each other with little or no pause, so the window's once-a-second refresh nearly always lands during the
+      // save: show the new values now rather than only after it.
+      NewRating = rating.Rating;
+      NewVotes = rating.Votes;
+      var crew = _datasets.Crew.GetValueOrDefault(titleId);
 
-      if (content.MpaaRating == MPAARating.None
-          && content.ContentType == ContentType.Movies)
+      if (content.Directors.Count == 0)
       {
-        FailureCount += ImdbVoteUpdates.ReadMpaaRating(content, imdbText, out var mpaaFailure);
-        MpaaFailure = mpaaFailure;
+        content.Directors.AddRange(crew?.Directors ?? []);
+
+        if (content.Directors.Count == 0)
+        {
+          FailureCount++;
+          LogFailure(link, "failed to retrieve directors.");
+        }
+      }
+
+      if (content.Writers.Count == 0)
+      {
+        content.Writers.AddRange(crew?.Writers ?? []);
+
+        if (content.Writers.Count == 0)
+        {
+          FailureCount++;
+          LogFailure(link, "failed to retrieve writers.");
+        }
       }
 
       FailureCountInRow += FailureCount - currentCount;
@@ -312,8 +395,8 @@ namespace MediaCenter.ImdbUpdater.Updating
     }
 
     /// <summary>
-    /// MovieViewerCore wrote this from its one-second timer whenever the completed count changed; titles are at least a minute
-    /// apart, so writing it at completion gives the same file.
+    /// MovieViewerCore wrote this from its one-second timer whenever the completed count changed; writing it at completion gives
+    /// the same file (and, in datasets runs, an entry for every title, D6).
     /// </summary>
     private void WriteCompletion()
     {
@@ -368,6 +451,11 @@ namespace MediaCenter.ImdbUpdater.Updating
       NewRating = 0;
       NewVotes = 0;
       NextCallAt = default;
+    }
+
+    private static string TitleId(ContentEdit content)
+    {
+      return ImdbApiClient.ToTitleId(content.ImdbLink ?? string.Empty);
     }
 
     private void Shuffle<T>(IList<T> list)

@@ -3,15 +3,24 @@ using System.Configuration;
 namespace MediaCenter.ImdbUpdater
 {
   /// <summary>
-  /// App.config settings: the ones MovieViewerCore's AutoIMDBVoteUpdater read (decision 5), the RapidAPI key, and MaxItemsPerRun (decision 10).
+  /// App.config settings: the ones MovieViewerCore's AutoIMDBVoteUpdater read (decision 5) except the page-scraping waits, the RapidAPI key, and MaxItemsPerRun (decision 10).
   /// </summary>
   public sealed class ImdbUpdaterSettings
   {
-    public int MinMinutesBetweenImdbCalls { get; init; }
-    public int MaxMinutesBetweenImdbCalls { get; init; }
     public int SecondsBetweenApiCalls { get; init; }
+
+    /// <summary>
+    /// Datasets runs: seconds to wait between titles after the files are read (decision D8); 0 means no wait.
+    /// </summary>
+    public int SecondsBetweenDatasetUpdates { get; init; }
+
     public bool OnlyUpdateNewRelease { get; init; }
+
+    /// <summary>
+    /// True: the RapidAPI IMDb service. False: IMDb's data files (page scraping was removed, decision D1).
+    /// </summary>
     public bool UseApi { get; init; }
+
     public int UpdateOlderThanDays { get; init; }
 
     /// <summary>
@@ -31,12 +40,12 @@ namespace MediaCenter.ImdbUpdater
       }
 
       var maxItems = settings["MaxItemsPerRun"]?.Value;
+      var datasetSeconds = settings["SecondsBetweenDatasetUpdates"]?.Value;
 
       return new ImdbUpdaterSettings
       {
-        MinMinutesBetweenImdbCalls = Convert.ToInt32(Read("MinMinutesBetweenIMDBCalls")),
-        MaxMinutesBetweenImdbCalls = Convert.ToInt32(Read("MaxMinutesBetweenIMDBCalls")),
         SecondsBetweenApiCalls = Convert.ToInt32(Read("SecondsBetweenAPICalls")),
+        SecondsBetweenDatasetUpdates = string.IsNullOrWhiteSpace(datasetSeconds) ? 0 : Convert.ToInt32(datasetSeconds),
         OnlyUpdateNewRelease = Convert.ToBoolean(Read("OnlyUpdateNewRelease")),
         UseApi = Convert.ToBoolean(Read("UseAPI")),
         UpdateOlderThanDays = Convert.ToInt32(Read("UpdateOlderThanXXDays")),

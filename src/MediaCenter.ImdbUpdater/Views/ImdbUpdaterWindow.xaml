@@ -48,6 +48,9 @@
     <TextBlock Canvas.Left="16" Canvas.Top="290" Style="{StaticResource StatusLabel}" Text="{Binding QueueCountText}" />
     <TextBlock Canvas.Left="303" Canvas.Top="290" Style="{StaticResource StatusLabel}" Text="{Binding TimeRemainingText}" />
 
+    <!-- Datasets runs (D6): download and reading progress, for example "Downloading title.ratings.tsv.gz... 45%". -->
+    <TextBlock Canvas.Left="16" Canvas.Top="342" Width="320" Style="{StaticResource StatusLabel}" FontWeight="Normal" TextTrimming="CharacterEllipsis" Text="{Binding StatusText}" />
+
     <Button Canvas.Left="343" Canvas.Top="330" Width="100" Height="42" Style="{StaticResource PopupActionButton}"
             FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="18.75" FontWeight="Bold"
             Content="{Binding StartStopText}" Command="{Binding StartStopCommand}" />

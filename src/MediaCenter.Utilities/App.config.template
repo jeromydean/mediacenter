@@ -7,8 +7,6 @@
     <add key="TVShowFolders" value="C:\TV\;" />
     <add key="RipTypes" value="DSR; PDTV; HDTV; WEBRip; DVDRip; BDRip; LDRip; VHSRip; HDDVD; BluRay" />
     <add key="VideoExtensions" value=".avi; .flv; .mkv; .mp4; .mpg; .ogm"/>
-    <!-- True: Next 10 IMDB uses the RapidAPI IMDb service. False: it reads the IMDb title page instead. -->
-    <add key="UseAPI" value="True" />
     <!-- RapidAPI key for imdb236.p.rapidapi.com. Keep the real key only in the local, gitignored App.config. -->
     <add key="ImdbApiKey" value="" />
   </appSettings>

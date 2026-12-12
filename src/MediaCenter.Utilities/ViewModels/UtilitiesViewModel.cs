@@ -134,8 +134,9 @@ namespace MediaCenter.Utilities.ViewModels
     }
 
     /// <summary>
-    /// "Next 10 IMDB": up to 10 movies and 10 TV shows still titled [MISSING]. Each is filled from IMDb (the RapidAPI service,
-    /// or the title page when UseAPI is False) and shown in Validate IMDB; Accept saves it, Quit stops the batch (decision 16).
+    /// "Next 10 IMDB": up to 10 movies and 10 TV shows still titled [MISSING]. Each is filled from the RapidAPI IMDb service and
+    /// shown in Validate IMDB; Accept saves it, Quit stops the batch (decision 16). The page-scraping fallback (UseAPI=False) was
+    /// removed because IMDb now blocks code requests for title pages (updater decision D1a).
     /// </summary>
     private Task NextTenImdbAsync()
     {
@@ -166,16 +167,9 @@ namespace MediaCenter.Utilities.ViewModels
     {
       try
       {
-        if (_settings.UseApi)
-        {
-          var details = await new ImdbApiClient(_settings.ImdbApiKey).GetTitleAsync(content.ImdbLink ?? string.Empty);
+        var details = await new ImdbApiClient(_settings.ImdbApiKey).GetTitleAsync(content.ImdbLink ?? string.Empty);
 
-          return ImdbApiMapper.Fill(content, details);
-        }
-
-        await ImdbPageScraper.FillAsync(content);
-
-        return string.Empty;
+        return ImdbApiMapper.Fill(content, details);
       }
       catch (Exception error)
       {

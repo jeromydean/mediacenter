@@ -16,7 +16,10 @@ namespace MediaCenter.ImdbUpdater.Updating
 
     Task<ImdbTitleDetails?> GetTitleAsync(string imdbLink);
 
-    Task<string> GetPageAsync(string imdbLink);
+    /// <summary>
+    /// Datasets runs: IMDb's data files (cached for a day), read for these titles; crew names only for the titles missing them.
+    /// </summary>
+    Task<ImdbDatasetData> LoadDatasetsAsync(IReadOnlyCollection<string> titleIds, IReadOnlyCollection<string> titleIdsMissingCrew, IProgress<string> status, CancellationToken cancellationToken);
 
     Task DelayAsync(TimeSpan delay, CancellationToken cancellationToken);
 
