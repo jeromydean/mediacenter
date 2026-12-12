@@ -1,7 +1,7 @@
 using MediaCenter.Common.Enums;
 using MediaCenter.Common.Models.Utilities;
 
-namespace MediaCenter.Utilities.Imdb
+namespace MediaCenter.Common.Imdb
 {
   /// <summary>
   /// Port of MovieViewerCore's IMDBAPI field mappers and FillImdbContentContainer's error text, pinned by golden-master tests.

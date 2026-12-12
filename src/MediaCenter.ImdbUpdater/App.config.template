@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <appSettings>
+    <!-- Page scraping (UseAPI=False): wait a random number of minutes between these two values before the next title. -->
+    <add key="MinMinutesBetweenIMDBCalls" value="1" />
+    <add key="MaxMinutesBetweenIMDBCalls" value="3" />
+    <!-- IMDb API (UseAPI=True): seconds to wait before the next title. -->
+    <add key="SecondsBetweenAPICalls" value="120" />
+    <!-- True: only movies in the New Release category (no TV shows). -->
+    <add key="OnlyUpdateNewRelease" value="False" />
+    <!-- True: use the RapidAPI IMDb service. False: read the IMDb title page instead. -->
+    <add key="UseAPI" value="True" />
+    <!-- Only titles whose last update is more than this many days old are updated. -->
+    <add key="UpdateOlderThanXXDays" value="75" />
+    <!-- Most titles one run updates: the oldest ones, shuffled. When they are done the run stops. 0 = no limit. -->
+    <add key="MaxItemsPerRun" value="0" />
+    <!-- RapidAPI key for imdb236.p.rapidapi.com. Keep the real key only in the local, gitignored App.config. -->
+    <add key="ImdbApiKey" value="" />
+  </appSettings>
+  <connectionStrings>
+    <add name="ConnectionString" connectionString="data source=.; initial catalog=MovieDB; Integrated Security=SSPI;" />
+  </connectionStrings>
+</configuration>

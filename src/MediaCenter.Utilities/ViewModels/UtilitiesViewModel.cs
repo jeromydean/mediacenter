@@ -8,7 +8,7 @@ using MediaCenter.UI;
 using MediaCenter.Utilities.Features;
 using MediaCenter.Common.Enums;
 using MediaCenter.Common.Models.Utilities;
-using MediaCenter.Utilities.Imdb;
+using MediaCenter.Common.Imdb;
 using MediaCenter.Utilities.Import;
 using MediaCenter.Utilities.Views;
 

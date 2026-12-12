@@ -1,4 +1,4 @@
-namespace MediaCenter.Utilities.Imdb
+namespace MediaCenter.Common.Imdb
 {
   /// <summary>
   /// The imdb236.p.rapidapi.com title response, as MovieViewerCore's IMDBAPI read it (only the fields it used).

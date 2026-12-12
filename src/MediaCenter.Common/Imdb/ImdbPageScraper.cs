@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using MediaCenter.Common.Enums;
 using MediaCenter.Common.Models.Utilities;
 
-namespace MediaCenter.Utilities.Imdb
+namespace MediaCenter.Common.Imdb
 {
   /// <summary>
   /// Port of MovieViewerCore's Utilities.GetIMDBInfo, used when UseAPI is False: reads the IMDb title page and picks values
@@ -37,6 +37,14 @@ namespace MediaCenter.Utilities.Imdb
       }
 
       FillFromPage(content, page);
+    }
+
+    /// <summary>
+    /// The title page's HTML, as MovieViewerCore's Utilities.GetIMDBPageText downloaded it (https, browser user agent, system proxy).
+    /// </summary>
+    public static Task<string> DownloadPageAsync(string imdbLink)
+    {
+      return CLIENT.GetStringAsync(imdbLink.Replace("http://", "https://"));
     }
 
     public static void FillFromPage(ContentEdit content, string imdbText)

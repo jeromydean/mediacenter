@@ -28,6 +28,11 @@ namespace MediaCenter.DataAccess.Services
 
     Task SaveContent(ContentEdit content);
 
+    /// <summary>
+    /// Auto IMDB Updater: every movie and TV show loaded in full, with last update date and categories.
+    /// </summary>
+    Task<IReadOnlyList<ImdbUpdateCandidate>> GetImdbUpdateCandidates();
+
     // Import
     Task SaveImportedMovieFiles(ContentEdit movie, IReadOnlyList<VideoFileInfo> newFiles);
 

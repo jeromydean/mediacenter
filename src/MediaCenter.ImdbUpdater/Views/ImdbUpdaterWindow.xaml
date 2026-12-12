@@ -1,0 +1,64 @@
+<mah:MetroWindow
+  x:Class="MediaCenter.ImdbUpdater.Views.ImdbUpdaterWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
+  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+  Title="IMDB Updater"
+  TitleCharacterCasing="Normal"
+  Icon="/Assets/movie.ico"
+  WindowTransitionsEnabled="False"
+  BorderBrush="{StaticResource WindowOutlineBrush}"
+  ResizeMode="CanMinimize"
+  SizeToContent="WidthAndHeight"
+  WindowStartupLocation="CenterScreen">
+  <mah:MetroWindow.Resources>
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+
+    <!-- Microsoft Sans Serif 9.75 pt bold at 125%, in MovieViewerCore's designer pixels. -->
+    <Style x:Key="StatusLabel" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{x:Static ui:Typography.MicrosoftSansSerif}" />
+      <Setter Property="FontSize" Value="16.25" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+  </mah:MetroWindow.Resources>
+
+  <!--
+    MovieViewerCore's 777×388 form (designer pixels at 125%), scaled by 0.96 like the Utilities dialogs (1.2 ÷ 1.25), so it is
+    20% larger on screen than MovieViewerCore's, to match MediaCenter's typography.
+  -->
+  <Canvas x:Name="Root" Width="777" Height="388">
+    <Canvas.LayoutTransform>
+      <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
+    </Canvas.LayoutTransform>
+
+    <TextBlock Canvas.Left="16" Canvas.Top="14" Style="{StaticResource StatusLabel}" Text="{Binding FailureCountText}" />
+    <TextBlock Canvas.Left="431" Canvas.Top="14" Style="{StaticResource StatusLabel}" Text="{Binding MpaaFailedText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="59" Style="{StaticResource StatusLabel}" Text="{Binding CurrentMovieText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="102" Style="{StaticResource StatusLabel}" Text="{Binding OldRatingText}" />
+    <TextBlock Canvas.Left="228" Canvas.Top="102" Style="{StaticResource StatusLabel}" Text="{Binding OldVotesText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="148" Style="{StaticResource StatusLabel}" Text="{Binding NewRatingText}" />
+    <TextBlock Canvas.Left="228" Canvas.Top="148" Style="{StaticResource StatusLabel}" Text="{Binding NewVotesText}" />
+    <TextBlock Canvas.Left="431" Canvas.Top="148" Style="{StaticResource StatusLabel}" Text="{Binding MpaaRatingText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="192" Style="{StaticResource StatusLabel}" Text="{Binding CompletedCountText}" />
+    <TextBlock Canvas.Left="303" Canvas.Top="192" Style="{StaticResource StatusLabel}" Text="{Binding RuntimeText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="238" Style="{StaticResource StatusLabel}" Text="{Binding NextInText}" />
+    <TextBlock Canvas.Left="303" Canvas.Top="238" Style="{StaticResource StatusLabel}" Text="{Binding AverageTimeText}" />
+    <TextBlock Canvas.Left="16" Canvas.Top="290" Style="{StaticResource StatusLabel}" Text="{Binding QueueCountText}" />
+    <TextBlock Canvas.Left="303" Canvas.Top="290" Style="{StaticResource StatusLabel}" Text="{Binding TimeRemainingText}" />
+
+    <Button Canvas.Left="343" Canvas.Top="330" Width="100" Height="42" Style="{StaticResource PopupActionButton}"
+            FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="18.75" FontWeight="Bold"
+            Content="{Binding StartStopText}" Command="{Binding StartStopCommand}" />
+
+    <!-- MovieViewerCore's "STOPPED!" label (48 pt bold) over the form, plus why the run stopped. -->
+    <Border Canvas.Left="109" Canvas.Top="155" Width="450" Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+            Visibility="{Binding IsStopped, Converter={StaticResource BooleanToVisibility}}">
+      <StackPanel>
+        <TextBlock FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="80" FontWeight="Bold" Text="STOPPED!" HorizontalAlignment="Center" />
+        <TextBlock Style="{StaticResource StatusLabel}" Text="{Binding StopNote}" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Canvas>
+</mah:MetroWindow>

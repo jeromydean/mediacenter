@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace MediaCenter.Utilities.Imdb
+namespace MediaCenter.Common.Imdb
 {
   /// <summary>
   /// Port of MovieViewerCore's IMDBAPI.GetImdbContentByIDAsync. The RapidAPI key comes from App.config (decision 9).

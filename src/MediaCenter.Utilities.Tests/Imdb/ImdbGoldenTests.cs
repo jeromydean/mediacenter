@@ -1,7 +1,7 @@
 using System.Text.Json;
 using MediaCenter.Common.Enums;
 using MediaCenter.Common.Models.Utilities;
-using MediaCenter.Utilities.Imdb;
+using MediaCenter.Common.Imdb;
 using MediaCenter.Utilities.Tests.GoldenData;
 
 namespace MediaCenter.Utilities.Tests.Imdb
