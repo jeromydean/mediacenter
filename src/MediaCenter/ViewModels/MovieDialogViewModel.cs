@@ -9,6 +9,7 @@ using MediaCenter.Common.Models;
 using MediaCenter.DataAccess.Services;
 using MediaCenter.Views;
 using Microsoft.Extensions.DependencyInjection;
+using MediaCenter.UI;
 
 namespace MediaCenter.ViewModels
 {

@@ -2,6 +2,7 @@ using System.Windows;
 using MahApps.Metro.Controls;
 using MediaCenter.Common.Enums;
 using MediaCenter.Common.Models;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {

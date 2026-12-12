@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace MediaCenter.Views
+namespace MediaCenter.UI
 {
   public partial class PopupMessageView : Window
   {
@@ -19,7 +19,7 @@ namespace MediaCenter.Views
       CancelButton.Visibility = confirm ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    internal static bool ShowMessage(string heading, string message, Window? owner = null, bool confirm = false)
+    public static bool ShowMessage(string heading, string message, Window? owner = null, bool confirm = false)
     {
       var dialog = new PopupMessageView(heading, message, confirm);
       var window = owner ?? System.Windows.Application.Current.MainWindow;

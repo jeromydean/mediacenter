@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {

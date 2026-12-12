@@ -2,8 +2,7 @@
   x:Class="MediaCenter.Views.MoviePlaybackSelectionView"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:type="clr-namespace:MediaCenter"
-  xmlns:local="clr-namespace:MediaCenter.Views"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
   xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
   WindowStartupLocation="CenterOwner"
   WindowStyle="None"
@@ -18,11 +17,11 @@
   <Border Style="{StaticResource PopupOutline}" Padding="4">
     <DockPanel>
       <TextBlock x:Name="SelectorHeading" DockPanel.Dock="Top" HorizontalAlignment="Center"
-                 FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.BodySize}" Margin="0,5,0,5" />
+                 FontFamily="{x:Static ui:Typography.Verdana}" FontSize="{x:Static ui:Typography.BodySize}" Margin="0,5,0,5" />
       <Button x:Name="ContinueButton" Style="{StaticResource PlaybackPickerPlayButton}" DockPanel.Dock="Bottom" Content="Play"
               IsDefault="True" Click="Continue_Click" />
-      <ListBox local:ControlBevel.Edge="Recessed" x:Name="Choices" Background="#000000" BorderBrush="#777777"
-               FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.BodySize}" Height="310"
+      <ListBox ui:ControlBevel.Edge="Recessed" x:Name="Choices" Background="#000000" BorderBrush="#777777"
+               FontFamily="{x:Static ui:Typography.Verdana}" FontSize="{x:Static ui:Typography.BodySize}" Height="310"
                ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible"
                SelectionChanged="Choices_SelectionChanged">
         <ListBox.Resources>

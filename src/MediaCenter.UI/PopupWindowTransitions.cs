@@ -3,13 +3,13 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace MediaCenter.Views
+namespace MediaCenter.UI
 {
-  internal static class PopupWindowTransitions
+  public static class PopupWindowTransitions
   {
     private const int TRANSITIONS_FORCE_DISABLED = 3;
 
-    internal static void Disable(object? sender, EventArgs e)
+    public static void Disable(object? sender, EventArgs e)
     {
       if (sender is Window window)
       {

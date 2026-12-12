@@ -1,6 +1,7 @@
 using LibVLCSharp.Shared;
 using MahApps.Metro.Controls.Dialogs;
 using MediaCenter.ViewModels;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {

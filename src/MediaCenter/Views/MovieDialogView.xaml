@@ -2,6 +2,7 @@
   x:Class="MediaCenter.Views.MovieDialogView"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
   xmlns:type="clr-namespace:MediaCenter"
   xmlns:local="clr-namespace:MediaCenter.Views"
   xmlns:enums="clr-namespace:MediaCenter.Common.Enums;assembly=MediaCenter.Common"
@@ -21,7 +22,7 @@
   <mahDialogs:CustomDialog.Resources>
     <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
     <Style x:Key="SeriesArrowButton" TargetType="Button">
-      <Setter Property="local:ControlBevel.Edge" Value="RaisedRound" />
+      <Setter Property="ui:ControlBevel.Edge" Value="RaisedRound" />
       <Setter Property="Width" Value="75" />
       <Setter Property="Height" Value="69" />
       <Setter Property="VerticalAlignment" Value="Center" />
@@ -105,13 +106,13 @@
         </ItemsControl>
       </Grid>
 
-      <ComboBox local:ControlBevel.Edge="Recessed" Grid.Row="1" MinHeight="38" ItemsSource="{Binding Movie.MovieFiles}" SelectedItem="{Binding SelectedFile}"
-                DisplayMemberPath="folder" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.FilePickerSize}" FontWeight="Bold" AutomationProperties.Name="{Binding FilePickerName}" />
-      <TextBlock Grid.Row="2" Margin="4,12,0,4" FontFamily="{x:Static type:Typography.Verdana}" FontSize="{x:Static type:Typography.DetailsTitleSize}" FontWeight="Bold" Text="{Binding DetailsTitle}" />
+      <ComboBox ui:ControlBevel.Edge="Recessed" Grid.Row="1" MinHeight="38" ItemsSource="{Binding Movie.MovieFiles}" SelectedItem="{Binding SelectedFile}"
+                DisplayMemberPath="folder" FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="{x:Static ui:Typography.FilePickerSize}" FontWeight="Bold" AutomationProperties.Name="{Binding FilePickerName}" />
+      <TextBlock Grid.Row="2" Margin="4,12,0,4" FontFamily="{x:Static ui:Typography.Verdana}" FontSize="{x:Static ui:Typography.DetailsTitleSize}" FontWeight="Bold" Text="{Binding DetailsTitle}" />
 
       <ScrollViewer x:Name="MovieDetailsScroll" Grid.Row="3" Margin="0,0,0,8"
                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel TextElement.FontFamily="{x:Static type:Typography.Verdana}" TextElement.FontSize="{x:Static type:Typography.DetailsBodySize}">
+        <StackPanel TextElement.FontFamily="{x:Static ui:Typography.Verdana}" TextElement.FontSize="{x:Static ui:Typography.DetailsBodySize}">
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="31.5*" MaxWidth="568" />
@@ -164,7 +165,7 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,3">
                   <Border BorderBrush="#777777" BorderThickness="1" Padding="4,0" Margin="0,0,14,0"
                           Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}">
-                    <TextBlock FontSize="{x:Static type:Typography.RatingSize}" FontWeight="Bold" FontStyle="Italic" Text="{Binding Movie.Movie.rating, StringFormat='{}{0:0.0}/10'}" />
+                    <TextBlock FontSize="{x:Static ui:Typography.RatingSize}" FontWeight="Bold" FontStyle="Italic" Text="{Binding Movie.Movie.rating, StringFormat='{}{0:0.0}/10'}" />
                   </Border>
                   <TextBlock VerticalAlignment="Center" Text="{Binding Movie.Movie.votes, StringFormat='{}{0:N0} votes'}" />
                 </StackPanel>
@@ -194,7 +195,7 @@
                 <TextBlock Grid.Row="11" Grid.Column="1" Style="{StaticResource DetailValue}" Text="{Binding FrameRateDescription}" />
                 <TextBlock Grid.Row="12" Style="{StaticResource DetailLabel}" Text="IMDB Link:" />
                 <TextBlock Grid.Row="12" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="0,5,0,3">
-                  <Hyperlink FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.LinkSize}" Command="{Binding OpenImdbCommand}">
+                  <Hyperlink FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="{x:Static ui:Typography.LinkSize}" Command="{Binding OpenImdbCommand}">
                     <Run Text="{Binding Movie.Movie.imdb_link, Mode=OneWay}" />
                   </Hyperlink>
                 </TextBlock>
@@ -213,7 +214,7 @@
                 </Grid.RowDefinitions>
                 <TextBlock Style="{StaticResource DetailLabel}" Text="MPAA Rating:"
                            Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}" />
-                <TextBlock Grid.Column="1" Style="{StaticResource DetailValue}" FontWeight="Bold" FontStyle="Italic" FontSize="{x:Static type:Typography.RatingSize}"
+                <TextBlock Grid.Column="1" Style="{StaticResource DetailValue}" FontWeight="Bold" FontStyle="Italic" FontSize="{x:Static ui:Typography.RatingSize}"
                            Text="{Binding Movie.MpaaRatingDescription}"
                            Visibility="{Binding ShowMpaaRating, Converter={StaticResource BooleanToVisibility}}" />
                 <TextBlock Grid.Row="1" Style="{StaticResource DetailLabel}" Text="Total Views:" />
@@ -291,14 +292,14 @@
           </Grid>
           <StackPanel Margin="8,16,8,0">
             <TextBlock FontWeight="Bold" Text="Summary:" Margin="0,0,0,2" />
-            <TextBlock FontSize="{x:Static type:Typography.BodySize}" TextWrapping="Wrap" Text="{Binding Movie.Summary}" />
+            <TextBlock FontSize="{x:Static ui:Typography.BodySize}" TextWrapping="Wrap" Text="{Binding Movie.Summary}" />
           </StackPanel>
         </StackPanel>
       </ScrollViewer>
 
       <Grid Grid.Row="4" Margin="0,12,0,0">
-        <Button local:ControlBevel.Edge="Raised" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.ActionButtonSize}" FontWeight="Bold" Content="Play" mah:ControlsHelper.ContentCharacterCasing="Normal" MinWidth="110" MinHeight="40" Padding="16,5" HorizontalAlignment="Center" Command="{Binding PlayCommand}" />
-        <Button local:ControlBevel.Edge="Raised" FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.ActionButtonSize}" FontWeight="Bold" Content="×" MinWidth="40" MinHeight="40" Padding="6,4" HorizontalAlignment="Right" AutomationProperties.Name="Close"
+        <Button ui:ControlBevel.Edge="Raised" FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="{x:Static ui:Typography.ActionButtonSize}" FontWeight="Bold" Content="Play" mah:ControlsHelper.ContentCharacterCasing="Normal" MinWidth="110" MinHeight="40" Padding="16,5" HorizontalAlignment="Center" Command="{Binding PlayCommand}" />
+        <Button ui:ControlBevel.Edge="Raised" FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="{x:Static ui:Typography.ActionButtonSize}" FontWeight="Bold" Content="×" MinWidth="40" MinHeight="40" Padding="6,4" HorizontalAlignment="Right" AutomationProperties.Name="Close"
                 Command="{Binding CloseCommand}" />
       </Grid>
     </Grid>

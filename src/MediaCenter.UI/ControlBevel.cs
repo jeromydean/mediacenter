@@ -3,7 +3,7 @@ using ButtonBase = System.Windows.Controls.Primitives.ButtonBase;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace MediaCenter.Views
+namespace MediaCenter.UI
 {
   public enum BevelEdge
   {

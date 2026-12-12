@@ -2,8 +2,7 @@
   x:Class="MediaCenter.Views.MoveCategoryView"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:type="clr-namespace:MediaCenter"
-  xmlns:local="clr-namespace:MediaCenter.Views"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
   xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
   Title="Move to Category"
   WindowStartupLocation="CenterOwner"
@@ -17,7 +16,7 @@
   <Border Style="{StaticResource PopupOutline}">
     <Viewbox Stretch="Uniform">
       <Grid x:Name="Fields" Width="800" Height="766" UseLayoutRounding="True"
-            TextElement.FontFamily="{x:Static type:Typography.Verdana}" TextElement.FontSize="{x:Static type:Typography.CompactBodySize}">
+            TextElement.FontFamily="{x:Static ui:Typography.Verdana}" TextElement.FontSize="{x:Static ui:Typography.CompactBodySize}">
         <Grid.Resources>
           <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
             <Setter Property="Padding" Value="4,1" />
@@ -45,11 +44,11 @@
 
         <Label Grid.Row="1" Margin="10,0" Padding="0" VerticalAlignment="Center" Content="Select Movie Folder to Move:" Target="{Binding ElementName=SourceBox}" />
         <ListBox Grid.Row="2" x:Name="SourceBox" Margin="10,0" DisplayMemberPath="filepath"
-                 local:ControlBevel.Edge="Recessed" />
+                 ui:ControlBevel.Edge="Recessed" />
 
         <Label Grid.Row="4" Margin="10,0" Padding="0" VerticalAlignment="Center" Content="Select Destination Folder:" Target="{Binding ElementName=DestinationBox}" />
         <ListBox Grid.Row="5" x:Name="DestinationBox" Margin="10,0"
-                 local:ControlBevel.Edge="Recessed" />
+                 ui:ControlBevel.Edge="Recessed" />
 
         <Label Grid.Row="7" Margin="10,0" Padding="0" VerticalAlignment="Center" Content="Select Category:" Target="{Binding ElementName=CategoryBox}" />
         <ListBox Grid.Row="8" x:Name="CategoryBox" Margin="10,0" SelectedValuePath="Key">
@@ -62,8 +61,8 @@
         </ListBox>
 
         <Button Grid.Row="9" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="104" MinHeight="38" Padding="12,4"
-                local:ControlBevel.Edge="Raised" mah:ControlsHelper.ContentCharacterCasing="Normal"
-                FontFamily="{x:Static type:Typography.MicrosoftSansSerif}" FontSize="{x:Static type:Typography.CompactActionButtonSize}" FontWeight="Bold" Content="Move" IsDefault="True" Click="Move_Click" />
+                ui:ControlBevel.Edge="Raised" mah:ControlsHelper.ContentCharacterCasing="Normal"
+                FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="{x:Static ui:Typography.CompactActionButtonSize}" FontWeight="Bold" Content="Move" IsDefault="True" Click="Move_Click" />
       </Grid>
     </Viewbox>
   </Border>

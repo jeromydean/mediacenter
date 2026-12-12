@@ -12,6 +12,7 @@ using MenuItem = System.Windows.Controls.MenuItem;
 using MediaCenter.Common.Models;
 using MahApps.Metro.Controls;
 using MediaCenter.ViewModels;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {

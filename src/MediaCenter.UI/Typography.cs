@@ -1,6 +1,6 @@
 using FontFamily = System.Windows.Media.FontFamily;
 
-namespace MediaCenter;
+namespace MediaCenter.UI;
 
 public static class Typography
 {

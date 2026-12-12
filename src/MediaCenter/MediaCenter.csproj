@@ -31,6 +31,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MediaCenter.Common\MediaCenter.Common.csproj" />
     <ProjectReference Include="..\MediaCenter.DataAccess\MediaCenter.DataAccess.csproj" />
+    <ProjectReference Include="..\MediaCenter.UI\MediaCenter.UI.csproj" />
   </ItemGroup>
 
 </Project>

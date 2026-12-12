@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using MahApps.Metro.Controls;
 using MediaCenter.Common.Models;
+using MediaCenter.UI;
 
 namespace MediaCenter.Views
 {
