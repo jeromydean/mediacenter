@@ -33,6 +33,8 @@ namespace MediaCenter.DataAccess.Services
 
     Task<long> InsertTvSeason(long tvShowId, string seasonLabel);
 
+    Task AddTvShowsToCategory(Category category, IReadOnlyCollection<long> tvShowIds);
+
     Task<long> InsertTvShowFile(long tvShowId, long tvShowSeasonId, VideoFileInfo file);
 
     // Series

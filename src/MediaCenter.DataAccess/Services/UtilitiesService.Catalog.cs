@@ -14,7 +14,7 @@ namespace MediaCenter.DataAccess.Services
         using var results = await connection.QueryMultipleAsync("dbo.GetMovie", new { id = (long?)null }, commandType: CommandType.StoredProcedure);
 
         var movies = (await results.ReadAsync<MovieRow>()).ToList();
-        var foldersByMovie = (await results.ReadAsync<MovieFileRow>()).ToLookup(row => row.movie_id, row => row.folder ?? string.Empty);
+        var foldersByMovie = (await results.ReadAsync<MovieFileRow>()).ToLookup(row => row.movie_id);
         await results.ReadAsync();
         await results.ReadAsync();
         await results.ReadAsync();
@@ -34,7 +34,11 @@ namespace MediaCenter.DataAccess.Services
             IsInSeries = moviesInSeries.Contains(row.id)
           };
 
-          movie.Folders.AddRange(foldersByMovie[row.id]);
+          foreach (var file in foldersByMovie[row.id])
+          {
+            movie.Folders.Add(file.folder ?? string.Empty);
+            movie.FolderVideoTypes.Add((VideoType)file.video_type_id);
+          }
           movie.Categories.AddRange(categoriesByMovie[row.id]);
 
           return movie;
@@ -168,6 +172,7 @@ namespace MediaCenter.DataAccess.Services
     {
       public long movie_id { get; set; }
       public string? folder { get; set; }
+      public long video_type_id { get; set; }
     }
 
     private sealed class MovieCategoryRow

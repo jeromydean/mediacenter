@@ -24,5 +24,31 @@ namespace MediaCenter.Common.Models.Utilities
     public string TitleWithYear => $"{Title} ({Year})";
 
     public string FirstFolder => Folders.Count > 0 ? Folders[0] : string.Empty;
+
+    /// <summary>
+    /// Each folder's video type, in the same order as Folders.
+    /// </summary>
+    public List<VideoType> FolderVideoTypes { get; } = [];
+
+    /// <summary>
+    /// The highest-resolution folder (2160p over 1080p over 720p over 480i), the later one on a tie; the grids show it (decision 34).
+    /// </summary>
+    public string HighestResolutionFolder
+    {
+      get
+      {
+        var best = -1;
+
+        for (var i = 0; i < Folders.Count; i++)
+        {
+          if (best < 0 || (i < FolderVideoTypes.Count && FolderVideoTypes[i] >= FolderVideoTypes[best]))
+          {
+            best = i;
+          }
+        }
+
+        return best < 0 ? string.Empty : Folders[best];
+      }
+    }
   }
 }

@@ -19,9 +19,15 @@ namespace MediaCenter.Common.Models.Utilities
     public string? Summary { get; set; }
 
     /// <summary>
-    /// Saved for TV shows only, as in MovieViewerCore.
+    /// TV shows: the show's runtime, edited and saved. Movies: the first movie file's runtime, read-only, as MovieViewerCore's Movie.Runtime was.
     /// </summary>
     public long Runtime { get; set; }
+
+    /// <summary>
+    /// TV shows only: the first episode's runtime in minutes (lowest-position season, then label, then first episode folder),
+    /// used by Next 10 IMDB when IMDb reports no runtime (decision 29).
+    /// </summary>
+    public long FirstEpisodeRuntime { get; set; }
 
     public List<Genre> Genres { get; } = [];
     public List<Language> Languages { get; } = [];

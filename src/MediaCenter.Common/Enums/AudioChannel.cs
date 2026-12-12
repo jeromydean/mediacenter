@@ -14,9 +14,11 @@ namespace MediaCenter.Common.Enums
     _4CH = 4,
     [Description("5.1 Surround")]
     _51 = 5,
+    // 7 channels (6 + LFE). Was labeled "7.1 Surround"; relabeled December 2026 with dbo.AudioChannel (decision 35).
+    [Description("6.1 Surround")]
+    _61 = 6,
+    // 8 channels (7 + LFE). Was labeled "8.1 Surround"; relabeled December 2026 with dbo.AudioChannel (decision 35).
     [Description("7.1 Surround")]
-    _71 = 6,
-    [Description("8.1 Surround")]
-    _81 = 7
+    _71 = 7
   }
 }

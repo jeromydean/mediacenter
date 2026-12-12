@@ -1,0 +1,17 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ViewerSelectorWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="">
+  <!-- MovieViewerCore's ViewerSelector, sized to match Manage Users (1971×1344 designer pixels) as requested in review. -->
+  <Canvas x:Name="Root" Width="1971" Height="1344">
+    <TextBlock Canvas.Top="11" Width="1971" TextAlignment="Center" FontFamily="Verdana" FontSize="26.25" Text="Select User" />
+    <Border Canvas.Left="4" Canvas.Top="54" Width="1947" Height="1215" Background="Black" BorderBrush="#777777" BorderThickness="2">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel x:Name="Viewers" />
+      </ScrollViewer>
+    </Border>
+    <Button Canvas.Left="935" Canvas.Top="1280" Width="100" Height="42" Style="{StaticResource MvcFormButton}" Content="Ready" Click="Ready_Click" />
+  </Canvas>
+</local:MvcDialog>

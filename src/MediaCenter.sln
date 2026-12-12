@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaCenter.DataAccess", "M
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaCenter.UI", "MediaCenter.UI\MediaCenter.UI.csproj", "{981C605E-AAC3-47AD-BE01-86D9A6F74D3F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaCenter.Utilities", "MediaCenter.Utilities\MediaCenter.Utilities.csproj", "{7BDF625D-D7FB-446C-B7DC-A7FCB2794FDB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaCenter.Utilities.Tests", "MediaCenter.Utilities.Tests\MediaCenter.Utilities.Tests.csproj", "{F49E2007-01FF-4B28-A2A8-AEC9044C91F7}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
@@ -38,6 +42,14 @@ Global
 		{981C605E-AAC3-47AD-BE01-86D9A6F74D3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{981C605E-AAC3-47AD-BE01-86D9A6F74D3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{981C605E-AAC3-47AD-BE01-86D9A6F74D3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7BDF625D-D7FB-446C-B7DC-A7FCB2794FDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BDF625D-D7FB-446C-B7DC-A7FCB2794FDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BDF625D-D7FB-446C-B7DC-A7FCB2794FDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BDF625D-D7FB-446C-B7DC-A7FCB2794FDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F49E2007-01FF-4B28-A2A8-AEC9044C91F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F49E2007-01FF-4B28-A2A8-AEC9044C91F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F49E2007-01FF-4B28-A2A8-AEC9044C91F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F49E2007-01FF-4B28-A2A8-AEC9044C91F7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

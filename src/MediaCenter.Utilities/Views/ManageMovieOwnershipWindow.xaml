@@ -1,0 +1,39 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ManageMovieOwnershipWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Manage Movie Ownership">
+  <!-- MovieViewerCore's ManageMovieOwnership form (2222×1310 designer pixels). -->
+  <Canvas x:Name="Root" Width="2222" Height="1310">
+    <TextBlock Canvas.Left="408" Canvas.Top="6" Style="{StaticResource MvcHeading}" Text="Owned" />
+    <TextBlock Canvas.Left="812" Canvas.Top="5" Style="{StaticResource MvcHeading}" FontSize="23.75" Text="Content Type:" />
+    <ComboBox x:Name="OwnershipBox" Canvas.Left="1036" Canvas.Top="6" Width="128" Height="28" Style="{StaticResource MvcComboBox}"
+              FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="16.25" FontWeight="Bold" DisplayMemberPath="Key" />
+    <TextBlock Canvas.Left="1593" Canvas.Top="6" Style="{StaticResource MvcHeading}" Text="Not Owned" />
+
+    <DataGrid x:Name="OwnedGrid" Canvas.Left="8" Canvas.Top="49" Width="1050" Height="1195" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Title" Width="380" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Folder" Width="460" Binding="{Binding Folder}" />
+        <DataGridTextColumn Header="Content Type" Width="125" Binding="{Binding Ownership}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Button Canvas.Left="1066" Canvas.Top="599" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&gt;&gt;" Click="Right_Click" />
+    <Button Canvas.Left="1066" Canvas.Top="752" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&lt;&lt;" Click="Left_Click" />
+
+    <DataGrid x:Name="NotOwnedGrid" Canvas.Left="1180" Canvas.Top="49" Width="1027" Height="1195" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Title" Width="420" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Folder" Width="530" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock x:Name="OwnedCount" Canvas.Left="359" Canvas.Top="1252" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="990" Canvas.Top="1248" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Save" Click="Save_Click" />
+    <Button Canvas.Left="1142" Canvas.Top="1248" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Cancel" Click="Cancel_Click" />
+    <TextBlock x:Name="NotOwnedCount" Canvas.Left="1607" Canvas.Top="1252" Style="{StaticResource MvcCount}" Text="Count: 0" />
+  </Canvas>
+</local:MvcDialog>

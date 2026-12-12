@@ -50,7 +50,8 @@ namespace MediaCenter.DataAccess.Services
           MpaaRating = (MPAARating)row.mpaa_rating_id
         };
 
-        await results.ReadAsync();
+        // MovieViewerCore's Movie.Runtime is read-only and comes from the first movie file.
+        content.Runtime = (await results.ReadAsync<MovieFileRuntimeRow>()).FirstOrDefault()?.runtime ?? 0;
         content.Genres.AddRange((await results.ReadAsync<GenreRow>()).Select(genre => (Genre)genre.genre_id));
         content.Languages.AddRange((await results.ReadAsync<LanguageRow>()).Select(language => (Language)language.language_id));
         content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.actor_name ?? string.Empty));
@@ -90,8 +91,15 @@ namespace MediaCenter.DataAccess.Services
           Runtime = row.runtime
         };
 
-        await results.ReadAsync();
-        await results.ReadAsync();
+        var seasons = await results.ReadAsync<TvSeasonRow>();
+        var episodes = (await results.ReadAsync<EpisodeRuntimeRow>()).ToLookup(episode => episode.tv_show_season_id);
+        var firstEpisode = seasons
+          .OrderBy(season => season.position)
+          .ThenBy(season => season.tv_show_season_label, StringComparer.OrdinalIgnoreCase)
+          .SelectMany(season => episodes[season.id].OrderBy(episode => episode.folder, StringComparer.OrdinalIgnoreCase))
+          .FirstOrDefault();
+
+        content.FirstEpisodeRuntime = firstEpisode?.runtime ?? 0;
         content.Genres.AddRange((await results.ReadAsync<GenreRow>()).Select(genre => (Genre)genre.genre_id));
         content.Languages.AddRange((await results.ReadAsync<LanguageRow>()).Select(language => (Language)language.language_id));
         content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.actor_name ?? string.Empty));
@@ -201,6 +209,34 @@ namespace MediaCenter.DataAccess.Services
       return id;
     }
 
+    public Task AddTvShowsToCategory(Category category, IReadOnlyCollection<long> tvShowIds)
+    {
+      // dbo.UpdateTVShowCategories replaces the category's whole list, so send the shows already in it plus the new ones.
+      return _unitOfWorkProvider.ExecuteAsync(async connection =>
+      {
+        using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+        using var results = await connection.QueryMultipleAsync("dbo.GetTVShow", new { id = (long?)null }, transaction, commandType: CommandType.StoredProcedure);
+
+        for (var skipped = 0; skipped < 6; skipped++)
+        {
+          await results.ReadAsync();
+        }
+
+        var showIds = (await results.ReadAsync<TvShowCategoryRow>())
+          .Where(row => row.category_id == (long)category)
+          .Select(row => row.tv_show_id)
+          .Concat(tvShowIds)
+          .Distinct()
+          .ToArray();
+
+        results.Dispose();
+        await connection.ExecuteAsync("dbo.UpdateTVShowCategories", new { categoryId = (long)category, tvShowIds = BigIntTable(showIds) }, transaction, commandType: CommandType.StoredProcedure);
+        await transaction.CommitAsync();
+
+        return true;
+      });
+    }
+
     public async Task<long> InsertTvShowFile(long tvShowId, long tvShowSeasonId, VideoFileInfo file)
     {
       var parameters = new DynamicParameters();
@@ -238,6 +274,24 @@ namespace MediaCenter.DataAccess.Services
     {
       public long id { get; set; }
       public long container_type { get; set; }
+    }
+
+    private sealed class TvShowCategoryRow
+    {
+      public long tv_show_id { get; set; }
+      public long category_id { get; set; }
+    }
+
+    private sealed class EpisodeRuntimeRow
+    {
+      public long tv_show_season_id { get; set; }
+      public string? folder { get; set; }
+      public long runtime { get; set; }
+    }
+
+    private sealed class MovieFileRuntimeRow
+    {
+      public long runtime { get; set; }
     }
 
     private sealed class GenreRow

@@ -1,0 +1,72 @@
+<mah:MetroWindow
+  x:Class="MediaCenter.Utilities.Views.ValidateImdbWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+  Title="IMDB Validation"
+  TitleCharacterCasing="Normal"
+  ShowInTaskbar="False"
+  ShowIconOnTitleBar="False"
+  ShowMinButton="False"
+  ShowMaxRestoreButton="False"
+  ShowCloseButton="False"
+  ResizeMode="NoResize"
+  WindowTransitionsEnabled="False"
+  BorderBrush="{StaticResource WindowOutlineBrush}"
+  PreviewKeyDown="Window_PreviewKeyDown">
+  <!-- MovieViewerCore's ValidateIMDB form (920×984 designer pixels), scaled by WindowFit.DIALOG_SCALE (decision 31). -->
+  <Canvas x:Name="Root" Width="920" Height="984">
+    <GroupBox Canvas.Left="3" Canvas.Top="5" Width="901" Height="965" Header="IMDB Validation" Style="{StaticResource MvcGroupBox}">
+      <!-- Child positions are MovieViewerCore's, less the group box header. -->
+      <Canvas Margin="0,-24,0,0">
+        <TextBlock Canvas.Left="0" Canvas.Top="28" Width="92" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Unique Title:" />
+        <TextBox x:Name="UniqueTitleBox" Canvas.Left="96" Canvas.Top="25" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="0" />
+
+        <TextBlock Canvas.Left="49" Canvas.Top="61" Width="42" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Title:" />
+        <TextBox x:Name="TitleBox" Canvas.Left="96" Canvas.Top="58" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="1" />
+
+        <TextBlock Canvas.Left="40" Canvas.Top="94" Width="51" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="IMDB:" />
+        <TextBox x:Name="ImdbBox" Canvas.Left="96" Canvas.Top="91" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="2" />
+
+        <TextBlock Canvas.Left="47" Canvas.Top="127" Width="44" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Year:" />
+        <TextBox x:Name="YearBox" Canvas.Left="96" Canvas.Top="124" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="3" />
+
+        <TextBlock Canvas.Left="35" Canvas.Top="160" Width="56" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Rating:" />
+        <TextBox x:Name="RatingBox" Canvas.Left="96" Canvas.Top="157" Width="164" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="4" />
+
+        <TextBlock Canvas.Left="344" Canvas.Top="160" Width="103" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="MPAA Rating:" />
+        <TextBox x:Name="MpaaRatingBox" Canvas.Left="451" Canvas.Top="157" Width="164" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="30" />
+
+        <TextBlock Canvas.Left="40" Canvas.Top="193" Width="51" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Votes:" />
+        <TextBox x:Name="VotesBox" Canvas.Left="96" Canvas.Top="190" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="5" />
+
+        <TextBlock Canvas.Left="48" Canvas.Top="226" Width="43" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Cast:" />
+        <TextBox x:Name="CastBox" Canvas.Left="96" Canvas.Top="223" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="6" />
+
+        <TextBlock Canvas.Left="5" Canvas.Top="259" Width="86" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Languages:" />
+        <TextBox x:Name="LanguagesBox" Canvas.Left="96" Canvas.Top="256" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="7" />
+
+        <TextBlock Canvas.Left="31" Canvas.Top="292" Width="60" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Genres:" />
+        <TextBox x:Name="GenresBox" Canvas.Left="96" Canvas.Top="289" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="8" />
+
+        <TextBlock Canvas.Left="3" Canvas.Top="325" Width="88" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="TV Runtime:" />
+        <TextBox x:Name="RuntimeBox" Canvas.Left="96" Canvas.Top="322" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="9" />
+
+        <TextBlock Canvas.Left="19" Canvas.Top="358" Width="72" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Directors:" />
+        <TextBox x:Name="DirectorsBox" Canvas.Left="96" Canvas.Top="355" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="26" />
+
+        <TextBlock Canvas.Left="32" Canvas.Top="391" Width="59" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Writers:" />
+        <TextBox x:Name="WritersBox" Canvas.Left="96" Canvas.Top="388" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="28" />
+
+        <TextBlock Canvas.Left="19" Canvas.Top="424" Width="72" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Summary:" />
+        <TextBox x:Name="SummaryBox" Canvas.Left="96" Canvas.Top="421" Width="793" Height="250" Style="{StaticResource MvcMultilineTextBox}" TabIndex="10" />
+
+        <TextBlock Canvas.Left="7" Canvas.Top="641" Width="84" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Exceptions:" />
+        <TextBox x:Name="ExceptionsBox" Canvas.Left="96" Canvas.Top="677" Width="793" Height="236" Style="{StaticResource MvcMultilineTextBox}" TabIndex="11" />
+
+        <Button Canvas.Left="305" Canvas.Top="919" Width="100" Height="35" Style="{StaticResource MvcButton}" Content="Accept" TabIndex="12" Click="Accept_Click" />
+        <Button Canvas.Left="519" Canvas.Top="919" Width="100" Height="35" Style="{StaticResource MvcButton}" Content="Quit" TabIndex="13" Click="Quit_Click" />
+      </Canvas>
+    </GroupBox>
+  </Canvas>
+</mah:MetroWindow>
