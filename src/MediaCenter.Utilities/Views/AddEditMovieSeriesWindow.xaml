@@ -1,0 +1,43 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.AddEditMovieSeriesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ui="clr-namespace:MediaCenter.UI;assembly=MediaCenter.UI"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Add/Edit Movie Series">
+  <!-- MovieViewerCore's AddEditMovieSeries form (2285×1308 designer pixels). -->
+  <Canvas x:Name="Root" Width="2285" Height="1308">
+    <TextBlock Canvas.Left="559" Canvas.Top="12" Style="{StaticResource MvcHeading}" Text="Series Title:" />
+    <TextBox x:Name="SeriesTitleBox" Canvas.Left="768" Canvas.Top="9" Width="719" Height="34" Style="{StaticResource MvcTextBox}"
+             FontFamily="{x:Static ui:Typography.MicrosoftSansSerif}" FontSize="23.75" FontWeight="Bold" />
+
+    <TextBlock Canvas.Left="489" Canvas.Top="75" Style="{StaticResource MvcHeading}" Text="In Series" />
+    <TextBlock Canvas.Left="1617" Canvas.Top="75" Style="{StaticResource MvcHeading}" Text="Available Movies" />
+
+    <Button Canvas.Left="7" Canvas.Top="608" Width="100" Height="62" Style="{StaticResource MvcLargeFormButton}" Content="Up" Click="Up_Click" />
+    <Button Canvas.Left="7" Canvas.Top="761" Width="100" Height="62" Style="{StaticResource MvcLargeFormButton}" Content="Down" Click="Down_Click" />
+
+    <DataGrid x:Name="InSeriesGrid" Canvas.Left="111" Canvas.Top="119" Width="981" Height="1126" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Position" Width="80" Binding="{Binding Position}" />
+        <DataGridTextColumn Header="Movie Title" Width="365" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Movie Folder" Width="460" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Button Canvas.Left="1124" Canvas.Top="608" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&gt;&gt;" Click="Right_Click" />
+    <Button Canvas.Left="1124" Canvas.Top="761" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&lt;&lt;" Click="Left_Click" />
+
+    <DataGrid x:Name="AvailableGrid" Canvas.Left="1251" Canvas.Top="119" Width="1030" Height="1126" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Movie Title" Width="400" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Movie Folder" Width="545" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock x:Name="InSeriesCount" Canvas.Left="439" Canvas.Top="1254" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="1049" Canvas.Top="1254" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Save" Click="Save_Click" />
+    <Button Canvas.Left="1200" Canvas.Top="1254" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Cancel" Click="Cancel_Click" />
+    <TextBlock x:Name="AvailableCount" Canvas.Left="1727" Canvas.Top="1254" Style="{StaticResource MvcCount}" Text="Count: 0" />
+  </Canvas>
+</local:MvcDialog>

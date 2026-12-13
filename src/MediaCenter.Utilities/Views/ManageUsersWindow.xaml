@@ -1,0 +1,19 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ManageUsersWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Manage Users">
+  <!-- MovieViewerCore's ManageUsers form (1971×1344 designer pixels). -->
+  <Canvas x:Name="Root" Width="1971" Height="1344">
+    <TextBlock Canvas.Left="928" Canvas.Top="11" Style="{StaticResource MvcHeading}" Text="Users" />
+    <Border Canvas.Left="4" Canvas.Top="54" Width="1947" Height="1215" Background="Black">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel x:Name="Users" />
+      </ScrollViewer>
+    </Border>
+    <Button Canvas.Left="4" Canvas.Top="1275" Width="128" Height="51" Style="{StaticResource MvcFormButton}" Content="Add New" Click="Add_Click" />
+    <TextBlock x:Name="UserCount" Canvas.Left="936" Canvas.Top="1282" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="1851" Canvas.Top="1275" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Close" Click="Close_Click" />
+  </Canvas>
+</local:MvcDialog>

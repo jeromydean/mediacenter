@@ -10,8 +10,10 @@ namespace MediaCenter.Converters
       if (values.All(v => double.TryParse(v.ToString(), out _)))
       {
         double value = (double)values[0] - (double)values[1];
+
         return value;
       }
+
       return 0;
     }
 

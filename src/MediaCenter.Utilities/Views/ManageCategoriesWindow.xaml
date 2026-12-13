@@ -1,0 +1,36 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ManageCategoriesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Manage Categories">
+  <!-- MovieViewerCore's ManageCategories form (2209×1299 designer pixels), titled "Manage Categories" (design answer C). -->
+  <Canvas x:Name="Root" Width="2209" Height="1299">
+    <TextBlock Canvas.Left="281" Canvas.Top="11" Style="{StaticResource MvcHeading}" Text="Category" />
+    <ComboBox x:Name="CategoryBox" Canvas.Left="468" Canvas.Top="14" Width="360" Height="40" Style="{StaticResource MvcComboBox}"
+              FontFamily="Verdana" FontSize="26.25" DisplayMemberPath="Key" SelectionChanged="CategoryBox_SelectionChanged" />
+    <TextBlock Canvas.Left="1644" Canvas.Top="19" Style="{StaticResource MvcHeading}" Text="Movie List" />
+
+    <DataGrid x:Name="InCategoryGrid" Canvas.Left="9" Canvas.Top="66" Width="1015" Height="1168" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Movie Title" Width="450" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Movie Folder" Width="488" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Button Canvas.Left="1051" Canvas.Top="581" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&gt;&gt;" Click="Right_Click" />
+    <Button Canvas.Left="1051" Canvas.Top="735" Width="100" Height="62" Style="{StaticResource MvcArrowButton}" Content="&lt;&lt;" Click="Left_Click" />
+
+    <DataGrid x:Name="MovieListGrid" Canvas.Left="1181" Canvas.Top="66" Width="1028" Height="1168" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Movie Title" Width="450" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Movie Folder" Width="500" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock x:Name="InCategoryCount" Canvas.Left="377" Canvas.Top="1242" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="975" Canvas.Top="1238" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Save" Click="Save_Click" />
+    <Button Canvas.Left="1127" Canvas.Top="1238" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Cancel" Click="Cancel_Click" />
+    <TextBlock x:Name="MovieListCount" Canvas.Left="1660" Canvas.Top="1242" Style="{StaticResource MvcCount}" Text="Count: 0" />
+  </Canvas>
+</local:MvcDialog>

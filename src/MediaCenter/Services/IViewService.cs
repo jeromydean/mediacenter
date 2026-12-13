@@ -7,9 +7,7 @@ namespace MediaCenter.Services
 {
   public interface IViewService
   {
-    ResultType ShowDialog<ViewType, ViewModelType, ResultType>(IViewModel owner = null, Action<ViewModelType>? viewModelInitialization = null)
-      where ViewType : IView
-      where ViewModelType : IDialogViewModel<ResultType>;
+    ResultType ShowDialog<ViewType, ViewModelType, ResultType>(IViewModel owner = null, Action<ViewModelType>? viewModelInitialization = null) where ViewType : IView where ViewModelType : IDialogViewModel<ResultType>;
   }
 
   public class ViewService : IViewService
@@ -21,9 +19,7 @@ namespace MediaCenter.Services
       _serviceProvider = serviceProvider;
     }
 
-    public ResultType ShowDialog<ViewType, ViewModelType, ResultType>(IViewModel? owner = null, Action<ViewModelType>? viewModelInitialization = null)
-      where ViewType : IView
-      where ViewModelType : IDialogViewModel<ResultType>
+    public ResultType ShowDialog<ViewType, ViewModelType, ResultType>(IViewModel? owner = null, Action<ViewModelType>? viewModelInitialization = null) where ViewType : IView where ViewModelType : IDialogViewModel<ResultType>
     {
       ViewType view = _serviceProvider.GetRequiredService<ViewType>();
 
@@ -50,6 +46,7 @@ namespace MediaCenter.Services
 
       bool? showDialogResult = view.ShowDialog();
       ResultType? dialogResult = viewModel.DialogResult;
+
       return dialogResult;
     }
   }

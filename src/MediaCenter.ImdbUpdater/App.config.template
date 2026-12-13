@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <appSettings>
+    <!-- IMDb API (UseAPI=True): seconds to wait before the next title. -->
+    <add key="SecondsBetweenAPICalls" value="120" />
+    <!-- IMDb data files (UseAPI=False): seconds to wait between titles after the files are read. 0 = no wait. -->
+    <add key="SecondsBetweenDatasetUpdates" value="2" />
+    <!-- True: only movies in the New Release category (no TV shows). -->
+    <add key="OnlyUpdateNewRelease" value="False" />
+    <!-- True: the RapidAPI IMDb service (one call per title). False: IMDb's daily data files (datasets.imdbws.com), every title in one run, no key needed. -->
+    <add key="UseAPI" value="True" />
+    <!-- API runs only: titles whose last update is more than this many days old are updated. -->
+    <add key="UpdateOlderThanXXDays" value="75" />
+    <!-- API runs only: most titles one run updates (the oldest, shuffled); the run stops when they are done. 0 = no limit. -->
+    <add key="MaxItemsPerRun" value="0" />
+    <!-- RapidAPI key for imdb236.p.rapidapi.com. Keep the real key only in the local, gitignored App.config. -->
+    <add key="ImdbApiKey" value="" />
+  </appSettings>
+  <connectionStrings>
+    <add name="ConnectionString" connectionString="data source=.; initial catalog=MovieDB; Integrated Security=SSPI;" />
+  </connectionStrings>
+</configuration>

@@ -24,6 +24,7 @@ namespace MediaCenter.Behaviors
     private ScrollViewer GetScrollViewer()
     {
       int childCount = VisualTreeHelper.GetChildrenCount(AssociatedObject);
+
       for(int c = 0; c < childCount; c++)
       {
         DependencyObject child = VisualTreeHelper.GetChild(AssociatedObject, c);

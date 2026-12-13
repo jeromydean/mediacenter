@@ -1,0 +1,34 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.ManageMovieSeriesWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  Title="Manage Movie Series">
+  <!-- MovieViewerCore's ManageMovieSeries form (1728×1309 designer pixels). -->
+  <Canvas x:Name="Root" Width="1728" Height="1309">
+    <Button Canvas.Left="72" Canvas.Top="9" Width="128" Height="51" Style="{StaticResource MvcFormButton}" Content="Add New" Click="Add_Click" />
+    <Button Canvas.Left="269" Canvas.Top="9" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Edit" Click="Edit_Click" />
+
+    <TextBlock Canvas.Left="149" Canvas.Top="81" Style="{StaticResource MvcHeading}" Text="Series" />
+    <TextBlock Canvas.Left="973" Canvas.Top="81" Style="{StaticResource MvcHeading}" Text="Movies" />
+
+    <DataGrid x:Name="SeriesGrid" Canvas.Left="4" Canvas.Top="125" Width="448" Height="1126" Style="{StaticResource MvcGrid}"
+              SelectionChanged="SeriesGrid_SelectionChanged" MouseDoubleClick="SeriesGrid_MouseDoubleClick">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Series Title" Width="375" Binding="{Binding SeriesTitle}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <DataGrid x:Name="MoviesGrid" Canvas.Left="551" Canvas.Top="125" Width="1162" Height="1126" Style="{StaticResource MvcGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Ordinal" Width="80" Binding="{Binding Position}" />
+        <DataGridTextColumn Header="Movie Title" Width="350" Binding="{Binding TitleWithYear}" />
+        <DataGridTextColumn Header="Movie Folder" Width="660" Binding="{Binding Folder}" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock x:Name="SeriesCount" Canvas.Left="116" Canvas.Top="1259" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <TextBlock x:Name="MoviesCount" Canvas.Left="1033" Canvas.Top="1259" Style="{StaticResource MvcCount}" Text="Count: 0" />
+    <Button Canvas.Left="452" Canvas.Top="1254" Width="100" Height="51" Style="{StaticResource MvcFormButton}" Content="Close" Click="Close_Click" />
+  </Canvas>
+</local:MvcDialog>

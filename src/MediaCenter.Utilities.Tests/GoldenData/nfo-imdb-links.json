@@ -1,0 +1,239 @@
+[
+  {
+    "Name": "format1-standard",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "Some text\r\nhttp://www.imdb.com/title/tt0061452/\r\nmore"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt0061452/"
+  },
+  {
+    "Name": "format1-https-no-slash-eof",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x https://www.imdb.com/title/tt1234567"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt1234567/"
+  },
+  {
+    "Name": "format1-eight-digits",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x http://www.imdb.com/title/tt12345678/ y"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt12345678/"
+  },
+  {
+    "Name": "format1-at-index-0",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "imdb.com/title/tt0061452/"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "format2-standard",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x http://us.imdb.com/Title?0061452 y"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt0061452/"
+  },
+  {
+    "Name": "format2-too-short",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/Title?123"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "format2-at-index-0",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "imdb.com/Title?0061452"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "no-link",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "nothing here"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "empty-file",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": ""
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "second-nfo-has-link",
+    "Files": [
+      {
+        "Name": "a.nfo",
+        "Content": "nothing"
+      },
+      {
+        "Name": "b.nfo",
+        "Content": "x imdb.com/title/tt7654321/"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt7654321/"
+  },
+  {
+    "Name": "both-nfo-have-links",
+    "Files": [
+      {
+        "Name": "a.nfo",
+        "Content": "x imdb.com/title/tt1111111/"
+      },
+      {
+        "Name": "b.nfo",
+        "Content": "x imdb.com/title/tt2222222/"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt1111111/"
+  },
+  {
+    "Name": "uppercase-extension-ignored",
+    "Files": [
+      {
+        "Name": "movie.NFO",
+        "Content": "x imdb.com/title/tt0061452/"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "txt-ignored",
+    "Files": [
+      {
+        "Name": "movie.txt",
+        "Content": "x imdb.com/title/tt0061452/"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "short-digits-then-more",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt12/ more 345678 text"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt12345678/"
+  },
+  {
+    "Name": "no-digits-eof",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt/"
+  },
+  {
+    "Name": "format2-before-format1",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/Title?0061452 then imdb.com/title/tt7654321/"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt7654321/"
+  },
+  {
+    "Name": "format1-then-format2",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt7654321/ then imdb.com/Title?0061452"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt7654321/"
+  },
+  {
+    "Name": "uppercase-host",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x IMDB.COM/title/tt0061452/"
+      }
+    ],
+    "Link": ""
+  },
+  {
+    "Name": "two-links-one-file",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt1111111/ and imdb.com/title/tt2222222/"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt1111111/"
+  },
+  {
+    "Name": "digits-after-long-run",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt123456/abc 99"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt123456/"
+  },
+  {
+    "Name": "five-digits-then-letter",
+    "Files": [
+      {
+        "Name": "movie.nfo",
+        "Content": "x imdb.com/title/tt12345/ abc 678"
+      }
+    ],
+    "Link": "http://www.imdb.com/title/tt12345678/"
+  },
+  {
+    "Name": "no-files",
+    "Files": [],
+    "Link": ""
+  },
+  {
+    "Name": "format2-short-then-format1-later-file",
+    "Files": [
+      {
+        "Name": "a.nfo",
+        "Content": "x imdb.com/Title?12"
+      },
+      {
+        "Name": "b.nfo",
+        "Content": "x imdb.com/title/tt7654321/"
+      }
+    ],
+    "Link": ""
+  }
+]

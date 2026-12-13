@@ -1,0 +1,191 @@
+[
+  {
+    "Name": "movie-full",
+    "IsTv": false,
+    "ExistingRuntime": 101,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Casino Royale\u0022,\u0022description\u0022:\u0022Spoof.\u0022,\u0022contentRating\u0022:\u0022PG-13\u0022,\u0022genres\u0022:[\u0022Sci-Fi\u0022,\u0022Drama\u0022],\u0022spokenLanguages\u0022:[\u0022en\u0022,\u0022fr\u0022,\u0022xx\u0022],\u0022runtimeMinutes\u0022:131,\u0022averageRating\u0022:5.0,\u0022numVotes\u0022:34796,\u0022directors\u0022:[{\u0022fullName\u0022:\u0022Val Guest\u0022},{\u0022fullName\u0022:\u0022Ken Hughes\u0022}],\u0022writers\u0022:[{\u0022fullName\u0022:\u0022Wolf Mankowitz\u0022}],\u0022cast\u0022:[{\u0022fullName\u0022:\u0022David Niven\u0022,\u0022job\u0022:\u0022actor\u0022},{\u0022fullName\u0022:\u0022Ursula Andress\u0022,\u0022job\u0022:\u0022actress\u0022},{\u0022fullName\u0022:\u0022Someone\u0022,\u0022job\u0022:\u0022producer\u0022}]}",
+    "Result": {
+      "Title": "Casino Royale",
+      "Year": 0,
+      "Runtime": 101,
+      "MpaaRating": 3,
+      "Rating": 5,
+      "Votes": 34796,
+      "Genres": [
+        16,
+        8
+      ],
+      "Languages": [
+        4,
+        5
+      ],
+      "Cast": [
+        "David Niven",
+        "Ursula Andress"
+      ],
+      "Directors": [
+        "Val Guest",
+        "Ken Hughes"
+      ],
+      "Writers": [
+        "Wolf Mankowitz"
+      ],
+      "Summary": "Spoof."
+    },
+    "ErrorText": ""
+  },
+  {
+    "Name": "movie-no-file-runtime",
+    "IsTv": false,
+    "ExistingRuntime": 0,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Film\u0022,\u0022description\u0022:\u0022D.\u0022,\u0022contentRating\u0022:\u0022R\u0022,\u0022genres\u0022:[\u0022Drama\u0022],\u0022spokenLanguages\u0022:[\u0022en\u0022],\u0022runtimeMinutes\u0022:90,\u0022averageRating\u0022:6.1,\u0022numVotes\u0022:10,\u0022directors\u0022:[{\u0022fullName\u0022:\u0022D\u0022}],\u0022writers\u0022:[{\u0022fullName\u0022:\u0022W\u0022}],\u0022cast\u0022:[{\u0022fullName\u0022:\u0022A\u0022,\u0022job\u0022:\u0022actor\u0022}]}",
+    "Result": {
+      "Title": "Film",
+      "Year": 0,
+      "Runtime": 0,
+      "MpaaRating": 4,
+      "Rating": 6.1,
+      "Votes": 10,
+      "Genres": [
+        8
+      ],
+      "Languages": [
+        4
+      ],
+      "Cast": [
+        "A"
+      ],
+      "Directors": [
+        "D"
+      ],
+      "Writers": [
+        "W"
+      ],
+      "Summary": "D."
+    },
+    "ErrorText": "\r\nFailed to retrieve Runtime."
+  },
+  {
+    "Name": "movie-missing-everything",
+    "IsTv": false,
+    "ExistingRuntime": 101,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Film\u0022,\u0022description\u0022:null}",
+    "Result": {
+      "Title": "Film",
+      "Year": 0,
+      "Runtime": 101,
+      "MpaaRating": 0,
+      "Rating": 0,
+      "Votes": 0,
+      "Genres": [],
+      "Languages": [],
+      "Cast": [],
+      "Directors": [],
+      "Writers": [],
+      "Summary": null
+    },
+    "ErrorText": "\r\nFailed to retrieve Rating/Votes.\r\nFailed to retrieve Genres.\r\nFailed to retrieve Languages.\r\nFailed to retrieve Cast.\r\nFailed to retrieve Directors.\r\nFailed to retrieve Writers.\r\nFailed to retrieve MPAA Rating."
+  },
+  {
+    "Name": "movie-unknown-genre-and-mpaa",
+    "IsTv": false,
+    "ExistingRuntime": 101,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Film\u0022,\u0022contentRating\u0022:\u0022TV-MA\u0022,\u0022genres\u0022:[\u0022Drama\u0022,\u0022Reality-TV\u0022,\u0022Comedy\u0022],\u0022spokenLanguages\u0022:[\u0022xx\u0022],\u0022averageRating\u0022:7.2}",
+    "Result": {
+      "Title": "Film",
+      "Year": 0,
+      "Runtime": 101,
+      "MpaaRating": 0,
+      "Rating": 7.2,
+      "Votes": 0,
+      "Genres": [
+        5
+      ],
+      "Languages": [],
+      "Cast": [],
+      "Directors": [],
+      "Writers": [],
+      "Summary": null
+    },
+    "ErrorText": "\r\nFailed to retrieve Rating/Votes.\r\nFailed to retrieve Languages.\r\nFailed to retrieve Cast.\r\nFailed to retrieve Directors.\r\nFailed to retrieve Writers.\r\nFailed to retrieve MPAA Rating."
+  },
+  {
+    "Name": "movie-not-rated",
+    "IsTv": false,
+    "ExistingRuntime": 101,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Film\u0022,\u0022contentRating\u0022:\u0022Not Rated\u0022,\u0022genres\u0022:[\u0022Film-Noir\u0022],\u0022numVotes\u0022:5}",
+    "Result": {
+      "Title": "Film",
+      "Year": 0,
+      "Runtime": 101,
+      "MpaaRating": 0,
+      "Rating": 0,
+      "Votes": 0,
+      "Genres": [
+        23
+      ],
+      "Languages": [],
+      "Cast": [],
+      "Directors": [],
+      "Writers": [],
+      "Summary": null
+    },
+    "ErrorText": "\r\nFailed to retrieve Rating/Votes.\r\nFailed to retrieve Languages.\r\nFailed to retrieve Cast.\r\nFailed to retrieve Directors.\r\nFailed to retrieve Writers.\r\nFailed to retrieve MPAA Rating."
+  },
+  {
+    "Name": "tv-full",
+    "IsTv": true,
+    "ExistingRuntime": 0,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Breaking Bad\u0022,\u0022description\u0022:\u0022Teacher.\u0022,\u0022contentRating\u0022:\u0022TV-MA\u0022,\u0022genres\u0022:[\u0022Crime\u0022,\u0022Drama\u0022],\u0022spokenLanguages\u0022:[\u0022en\u0022,\u0022es\u0022],\u0022runtimeMinutes\u0022:49,\u0022averageRating\u0022:9.5,\u0022numVotes\u0022:2000000,\u0022directors\u0022:[],\u0022writers\u0022:[{\u0022fullName\u0022:\u0022Vince Gilligan\u0022}],\u0022cast\u0022:[{\u0022fullName\u0022:\u0022Bryan Cranston\u0022,\u0022job\u0022:\u0022actor\u0022}]}",
+    "Result": {
+      "Title": "Breaking Bad",
+      "Year": 0,
+      "Runtime": 49,
+      "MpaaRating": 0,
+      "Rating": 9.5,
+      "Votes": 2000000,
+      "Genres": [
+        6,
+        8
+      ],
+      "Languages": [
+        4,
+        16
+      ],
+      "Cast": [
+        "Bryan Cranston"
+      ],
+      "Directors": [],
+      "Writers": [
+        "Vince Gilligan"
+      ],
+      "Summary": "Teacher."
+    },
+    "ErrorText": "\r\nFailed to retrieve Directors.\r\nFailed to retrieve MPAA Rating."
+  },
+  {
+    "Name": "tv-no-runtime",
+    "IsTv": true,
+    "ExistingRuntime": 0,
+    "Json": "{\u0022primaryTitle\u0022:\u0022Show\u0022,\u0022genres\u0022:[\u0022Comedy\u0022],\u0022spokenLanguages\u0022:[\u0022en\u0022],\u0022averageRating\u0022:8,\u0022numVotes\u0022:100}",
+    "Result": {
+      "Title": "Show",
+      "Year": 0,
+      "Runtime": 0,
+      "MpaaRating": 0,
+      "Rating": 8,
+      "Votes": 100,
+      "Genres": [
+        5
+      ],
+      "Languages": [
+        4
+      ],
+      "Cast": [],
+      "Directors": [],
+      "Writers": [],
+      "Summary": null
+    },
+    "ErrorText": "\r\nFailed to retrieve Cast.\r\nFailed to retrieve Directors.\r\nFailed to retrieve Writers.\r\nFailed to retrieve Runtime.\r\nFailed to retrieve MPAA Rating."
+  }
+]
