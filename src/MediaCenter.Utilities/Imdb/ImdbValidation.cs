@@ -31,7 +31,7 @@ namespace MediaCenter.Utilities.Imdb
         content.Rating.ToString(),
         MovieModel.GetDescription(content.MpaaRating),
         content.Votes.ToString(),
-        string.Join(LIST_SEPARATOR, content.Cast),
+        string.Join(LIST_SEPARATOR, content.Cast.Select(member => member.Name)),
         string.Join(LIST_SEPARATOR, content.Languages.Select(language => language.ToString())),
         string.Join(LIST_SEPARATOR, content.Genres.Select(genre => genre.ToString())),
         content.ContentType == ContentType.TVShows ? content.Runtime.ToString() : string.Empty,
@@ -112,7 +112,7 @@ namespace MediaCenter.Utilities.Imdb
         Fail("Invalid Rating");
       }
 
-      ReplaceNames(content.Cast, fields.Cast);
+      ReplaceCast(content, fields.Cast);
       ReplaceNames(content.Directors, fields.Directors);
       ReplaceNames(content.Writers, fields.Writers);
 
@@ -132,7 +132,41 @@ namespace MediaCenter.Utilities.Imdb
     private static void ReplaceNames(List<string> target, string text)
     {
       target.Clear();
-      target.AddRange(Regex.Split(text, ",").Select(item => item.Trim()));
+      target.AddRange(SplitNames(text));
+    }
+
+    /// <summary>
+    /// Names in the Cast box keep the IMDb id they had, or the one IMDb gave them (a name the cast picker put back); names typed
+    /// by hand have none.
+    /// </summary>
+    private static void ReplaceCast(ContentEdit content, string text)
+    {
+      var knownIds = content.Cast
+        .Concat(content.ImdbCast)
+        .Where(member => member.HasImdbId)
+        .GroupBy(member => member.Name, StringComparer.OrdinalIgnoreCase)
+        .ToDictionary(group => group.Key, group => group.First().ImdbId, StringComparer.OrdinalIgnoreCase);
+
+      content.Cast.Clear();
+      content.Cast.AddRange(SplitNames(text).Select(name => new CastMember(name, knownIds.GetValueOrDefault(name, CastMember.UNKNOWN_IMDB_ID))));
+    }
+
+    /// <summary>
+    /// The names in a Cast box, without blanks.
+    /// </summary>
+    public static IReadOnlyList<string> CastBoxNames(string text)
+    {
+      return SplitNames(text).Where(name => name.Length > 0).ToArray();
+    }
+
+    public static string JoinNames(IEnumerable<string> names)
+    {
+      return string.Join(LIST_SEPARATOR, names);
+    }
+
+    private static IEnumerable<string> SplitNames(string text)
+    {
+      return Regex.Split(text, ",").Select(item => item.Trim());
     }
 
     private static bool TryReplaceEnums<T>(List<T> target, string text) where T : struct, Enum

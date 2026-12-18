@@ -31,7 +31,13 @@ namespace MediaCenter.Common.Models.Utilities
 
     public List<Genre> Genres { get; } = [];
     public List<Language> Languages { get; } = [];
-    public List<string> Cast { get; } = [];
+    public List<CastMember> Cast { get; } = [];
+
+    /// <summary>
+    /// Every actor IMDb listed for the title, in billing order, from the last IMDb fill. Not saved; the cast picker offers
+    /// these, and Cast holds the ones chosen.
+    /// </summary>
+    public List<CastMember> ImdbCast { get; } = [];
     public List<string> Directors { get; } = [];
     public List<string> Writers { get; } = [];
 

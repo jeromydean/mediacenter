@@ -1,5 +1,6 @@
 using System.Data;
 using Dapper;
+using MediaCenter.Common.Models.Utilities;
 using Microsoft.Data.SqlClient;
 
 namespace MediaCenter.DataAccess.Services
@@ -73,6 +74,20 @@ namespace MediaCenter.DataAccess.Services
       }
 
       return table.AsTableValuedParameter(typeName);
+    }
+
+    private static SqlMapper.ICustomQueryParameter CastTable(IEnumerable<CastMember> cast)
+    {
+      var table = new DataTable();
+      table.Columns.Add("actor_name", typeof(string));
+      table.Columns.Add("imdb_id", typeof(string));
+
+      foreach (var member in cast)
+      {
+        table.Rows.Add(member.Name, member.ImdbId);
+      }
+
+      return table.AsTableValuedParameter("dbo.udt_cast");
     }
 
     private static SqlMapper.ICustomQueryParameter IdTypeTable(IEnumerable<(long Id, long Type)> rows)

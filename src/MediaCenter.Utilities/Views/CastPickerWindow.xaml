@@ -1,0 +1,123 @@
+<local:MvcDialog
+  x:Class="MediaCenter.Utilities.Views.CastPickerWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MediaCenter.Utilities.Views"
+  xmlns:imdb="clr-namespace:MediaCenter.Utilities.Imdb"
+  Title="Pick Cast">
+  <local:MvcDialog.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+
+    <!-- "+" when collapsed, "-" when expanded; hidden (but still taking its space) for actors with no library titles. -->
+    <Style x:Key="ExpandToggle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+      <Setter Property="Width" Value="30" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontSize" Value="18" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Content" Value="+" />
+      <Setter Property="Focusable" Value="False" />
+      <Style.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter Property="Content" Value="-" />
+        </Trigger>
+        <DataTrigger Binding="{Binding HasTitles}" Value="False">
+          <Setter Property="Visibility" Value="Hidden" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SectionHeading" TargetType="TextBlock" BasedOn="{StaticResource MvcLabel}">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Margin" Value="0,4,0,2" />
+    </Style>
+
+    <!-- One library title: Title, Year, Rating, Votes. -->
+    <DataTemplate x:Key="LibraryTitleRow">
+      <!-- A gray line under each row carries the eye from a short title across to its year. -->
+      <Border Width="682" HorizontalAlignment="Left" BorderBrush="#555555" BorderThickness="0,0,0,1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="430" />
+            <ColumnDefinition Width="70" />
+            <ColumnDefinition Width="70" />
+            <ColumnDefinition Width="110" />
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Padding="5,1,5,1">
+            <TextBlock Style="{StaticResource MvcLabel}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
+          </Border>
+          <Border Grid.Column="1" Padding="5,1,5,1">
+            <TextBlock Style="{StaticResource MvcLabel}" Text="{Binding Year}" />
+          </Border>
+          <Border Grid.Column="2" Padding="5,1,5,1">
+            <TextBlock Style="{StaticResource MvcLabel}" Text="{Binding Rating, StringFormat=0.0}" TextAlignment="Right" />
+          </Border>
+          <Border Grid.Column="3" Padding="5,1,5,1">
+            <TextBlock Style="{StaticResource MvcLabel}" Text="{Binding Votes, StringFormat=N0}" TextAlignment="Right" />
+          </Border>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </local:MvcDialog.Resources>
+
+  <!-- A new form (no MovieViewerCore original), laid out in the same designer pixels as the other dialogs. -->
+  <Grid x:Name="Root" Width="900" Height="900" Margin="0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock x:Name="HeadingText" Grid.Row="0" Margin="16,12,16,8" Style="{StaticResource MvcLabel}" FontSize="20" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+
+    <Border Grid.Row="1" Margin="16,0,16,0" BorderThickness="{StaticResource BeveledBorder}" BorderBrush="{StaticResource BeveledBorderBrush}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,4">
+        <ItemsControl ItemsSource="{Binding Actors}" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type imdb:CastPickerActor}">
+              <StackPanel Margin="0,2">
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton Style="{StaticResource ExpandToggle}" IsChecked="{Binding IsExpanded}" ToolTip="Show the movies and TV shows in your library" />
+                  <CheckBox Margin="10,0,0,0" VerticalContentAlignment="Center" FontSize="{StaticResource MvcTextSize}" IsChecked="{Binding IsChecked}" Content="{Binding DisplayText}" />
+                </StackPanel>
+
+                <StackPanel Margin="74,2,0,8" Visibility="{Binding IsExpanded, Converter={StaticResource VisibleWhenTrue}}">
+                  <Grid Margin="0,0,0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="430" />
+                      <ColumnDefinition Width="70" />
+                      <ColumnDefinition Width="70" />
+                      <ColumnDefinition Width="110" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Margin="5,0,5,0" Style="{StaticResource MvcLabel}" Opacity="0.7" Text="Title" />
+                    <TextBlock Grid.Column="1" Margin="5,0,5,0" Style="{StaticResource MvcLabel}" Opacity="0.7" Text="Year" />
+                    <TextBlock Grid.Column="2" Margin="5,0,5,0" Style="{StaticResource MvcLabel}" Opacity="0.7" Text="Rating" TextAlignment="Right" />
+                    <TextBlock Grid.Column="3" Margin="5,0,5,0" Style="{StaticResource MvcLabel}" Opacity="0.7" Text="Votes" TextAlignment="Right" />
+                  </Grid>
+
+                  <StackPanel Visibility="{Binding HasMovies, Converter={StaticResource VisibleWhenTrue}}">
+                    <TextBlock Style="{StaticResource SectionHeading}" Text="Movies" />
+                    <ItemsControl ItemsSource="{Binding Movies}" ItemTemplate="{StaticResource LibraryTitleRow}" Focusable="False" />
+                  </StackPanel>
+
+                  <StackPanel Visibility="{Binding HasShows, Converter={StaticResource VisibleWhenTrue}}">
+                    <TextBlock Style="{StaticResource SectionHeading}" Text="TV Shows" />
+                    <ItemsControl ItemsSource="{Binding Shows}" ItemTemplate="{StaticResource LibraryTitleRow}" Focusable="False" />
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+
+    <Grid Grid.Row="2" Margin="16,12,16,16">
+      <TextBlock VerticalAlignment="Center" Style="{StaticResource MvcCount}" Text="{Binding SelectedText}" />
+      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button Width="100" Height="45" Style="{StaticResource MvcFormButton}" Content="OK" IsDefault="True" IsEnabled="{Binding HasSelection}" Click="Ok_Click" />
+        <Button Width="110" Height="45" Margin="16,0,0,0" Style="{StaticResource MvcFormButton}" Content="Cancel" Click="Cancel_Click" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</local:MvcDialog>

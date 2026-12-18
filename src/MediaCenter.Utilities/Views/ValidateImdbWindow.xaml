@@ -41,7 +41,10 @@
         <TextBox x:Name="VotesBox" Canvas.Left="96" Canvas.Top="190" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="5" />
 
         <TextBlock Canvas.Left="48" Canvas.Top="226" Width="43" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Cast:" />
-        <TextBox x:Name="CastBox" Canvas.Left="96" Canvas.Top="223" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="6" />
+        <TextBox x:Name="CastBox" Canvas.Left="96" Canvas.Top="223" Width="681" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="6" />
+        <!-- Not in MovieViewerCore: opens the cast picker with every actor from the IMDb fill. -->
+        <Button x:Name="PickCastButton" Canvas.Left="785" Canvas.Top="223" Width="104" Height="27" Style="{StaticResource MvcButton}" FontSize="{StaticResource MvcTextSize}"
+                Content="Pick Cast..." TabIndex="31" Click="PickCast_Click" ToolTip="Choose which IMDb actors to keep" />
 
         <TextBlock Canvas.Left="5" Canvas.Top="259" Width="86" TextAlignment="Right" Style="{StaticResource MvcLabel}" Text="Languages:" />
         <TextBox x:Name="LanguagesBox" Canvas.Left="96" Canvas.Top="256" Width="793" Height="27" Style="{StaticResource MvcTextBox}" TabIndex="7" />

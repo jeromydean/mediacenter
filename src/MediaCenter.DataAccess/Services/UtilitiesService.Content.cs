@@ -54,7 +54,7 @@ namespace MediaCenter.DataAccess.Services
         content.Runtime = (await results.ReadAsync<MovieFileRuntimeRow>()).FirstOrDefault()?.runtime ?? 0;
         content.Genres.AddRange((await results.ReadAsync<GenreRow>()).Select(genre => (Genre)genre.genre_id));
         content.Languages.AddRange((await results.ReadAsync<LanguageRow>()).Select(language => (Language)language.language_id));
-        content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.actor_name ?? string.Empty));
+        content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.ToCastMember()));
         await results.ReadAsync();
         await results.ReadAsync();
         await results.ReadAsync();
@@ -102,7 +102,7 @@ namespace MediaCenter.DataAccess.Services
         content.FirstEpisodeRuntime = firstEpisode?.runtime ?? 0;
         content.Genres.AddRange((await results.ReadAsync<GenreRow>()).Select(genre => (Genre)genre.genre_id));
         content.Languages.AddRange((await results.ReadAsync<LanguageRow>()).Select(language => (Language)language.language_id));
-        content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.actor_name ?? string.Empty));
+        content.Cast.AddRange((await results.ReadAsync<CastRow>()).Select(cast => cast.ToCastMember()));
         await results.ReadAsync();
         await ReadDirectorsAndWriters(results, content);
 
@@ -153,7 +153,7 @@ namespace MediaCenter.DataAccess.Services
 
       parameters.Add("genres", BigIntTable(content.Genres.Select(genre => (long)genre)));
       parameters.Add("languages", BigIntTable(content.Languages.Select(language => (long)language)));
-      parameters.Add("cast", NameTable("dbo.udt_cast", "actor_name", content.Cast));
+      parameters.Add("cast", CastTable(content.Cast));
       parameters.Add("directors", NameTable("dbo.udt_director", "director_name", content.Directors));
       parameters.Add("writers", NameTable("dbo.udt_writer", "writer_name", content.Writers));
 
@@ -167,6 +167,16 @@ namespace MediaCenter.DataAccess.Services
         // Returns the existing ID when the unique title is already in the database.
         content.Id = await connection.ExecuteScalarAsync<long>(isMovie ? "dbo.InsertMovie" : "dbo.InsertTVShow", parameters, transaction, commandType: CommandType.StoredProcedure);
       }
+    }
+
+    public Task<IReadOnlyList<CastLibraryTitle>> GetCastLibraryTitles(IReadOnlyCollection<CastMember> cast)
+    {
+      return Query<IReadOnlyList<CastLibraryTitle>>(async connection =>
+      {
+        var rows = await connection.QueryAsync<CastLibraryTitleRow>("dbo.GetCastLibraryTitles", new { CastMembers = CastTable(cast) }, commandType: CommandType.StoredProcedure);
+
+        return rows.Select(row => new CastLibraryTitle(row.ActorName ?? string.Empty, row.ImdbId ?? CastMember.UNKNOWN_IMDB_ID, (ContentType)row.ContentType, row.Id, row.Title ?? string.Empty, row.Year, row.Rating, row.Votes)).ToArray();
+      });
     }
 
     public Task SaveImportedMovieFiles(ContentEdit movie, IReadOnlyList<VideoFileInfo> newFiles)
@@ -270,6 +280,18 @@ namespace MediaCenter.DataAccess.Services
       parameters.Add("fpsId", (long)file.Fps);
     }
 
+    private sealed class CastLibraryTitleRow
+    {
+      public string? ActorName { get; set; }
+      public string? ImdbId { get; set; }
+      public int ContentType { get; set; }
+      public long Id { get; set; }
+      public string? Title { get; set; }
+      public long Year { get; set; }
+      public decimal Rating { get; set; }
+      public long Votes { get; set; }
+    }
+
     private sealed class NextImdbRow
     {
       public long id { get; set; }
@@ -307,6 +329,12 @@ namespace MediaCenter.DataAccess.Services
     private sealed class CastRow
     {
       public string? actor_name { get; set; }
+      public string? imdb_id { get; set; }
+
+      public CastMember ToCastMember()
+      {
+        return new CastMember(actor_name ?? string.Empty, imdb_id ?? CastMember.UNKNOWN_IMDB_ID);
+      }
     }
 
     private sealed class DirectorRow

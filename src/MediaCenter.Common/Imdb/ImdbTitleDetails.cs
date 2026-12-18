@@ -25,6 +25,11 @@ namespace MediaCenter.Common.Imdb
 
   public sealed class ImdbCastMember
   {
+    /// <summary>
+    /// The IMDb person id ("nm1176985").
+    /// </summary>
+    public string? Id { get; set; }
+
     public string? FullName { get; set; }
     public string? Job { get; set; }
   }

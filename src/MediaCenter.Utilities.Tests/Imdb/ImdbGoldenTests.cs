@@ -54,6 +54,35 @@ namespace MediaCenter.Utilities.Tests.Imdb
       Assert.Equal(60, content.Runtime);
     }
 
+    [Fact]
+    public void CastKeepsImdbIdsInBillingOrder()
+    {
+      var content = new ContentEdit { ContentType = ContentType.Movies };
+      var details = new ImdbTitleDetails
+      {
+        Cast =
+        [
+          new ImdbCastMember { Id = "nm4723782", FullName = "Paul Tremblay", Job = "writer" },
+          new ImdbCastMember { Id = "nm1176985", FullName = "Dave Bautista", Job = "actor" },
+          new ImdbCastMember { Id = "nm0000001", FullName = "Nikki Amuka-Bird", Job = "actress" },
+          new ImdbCastMember { FullName = "No Id", Job = "actor" }
+        ]
+      };
+
+      ImdbApiMapper.Fill(content, details);
+
+      Assert.Equal([new CastMember("Dave Bautista", "nm1176985"), new CastMember("Nikki Amuka-Bird", "nm0000001"), new CastMember("No Id", CastMember.UNKNOWN_IMDB_ID)], content.Cast);
+      Assert.Equal(content.Cast, content.ImdbCast);
+    }
+
+    [Fact]
+    public void ApiCastIdIsRead()
+    {
+      var details = JsonSerializer.Deserialize<ImdbTitleDetails>("""{"cast":[{"id":"nm1176985","url":"https://www.imdb.com/name/nm1176985/","fullName":"Dave Bautista","job":"actor","characters":["Leonard"]}]}""", API_JSON);
+
+      Assert.Equal("nm1176985", details!.Cast.Single().Id);
+    }
+
     [Theory]
     [InlineData("http://www.imdb.com/title/tt0061452/", "tt0061452")]
     [InlineData("https://www.imdb.com/title/tt0061452/", "tt0061452")]
@@ -72,7 +101,7 @@ namespace MediaCenter.Utilities.Tests.Imdb
       Assert.Equal(expected.Votes, actual.Votes);
       Assert.Equal(expected.Genres, actual.Genres.Select(genre => (long)genre));
       Assert.Equal(expected.Languages, actual.Languages.Select(language => (long)language));
-      Assert.Equal(expected.Cast, actual.Cast);
+      Assert.Equal(expected.Cast, actual.Cast.Select(member => member.Name));
       Assert.Equal(expected.Directors, actual.Directors);
       Assert.Equal(expected.Writers, actual.Writers);
       Assert.Equal(expected.Summary, actual.Summary);

@@ -153,7 +153,7 @@ namespace MediaCenter.Utilities.ViewModels
 
           var exception = await FillFromImdbAsync(content);
 
-          if (new ValidateImdbWindow(content, exception, Owner!).ShowDialog() != true)
+          if (new ValidateImdbWindow(content, exception, _service, Owner!).ShowDialog() != true)
           {
             return;
           }
