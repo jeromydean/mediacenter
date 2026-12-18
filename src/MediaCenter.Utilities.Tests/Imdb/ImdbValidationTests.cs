@@ -49,9 +49,38 @@ namespace MediaCenter.Utilities.Tests.Imdb
       Assert.Equal(1999, movie.Year);
       Assert.Equal(8.1m, movie.Rating);
       Assert.Equal(42, movie.Votes);
-      Assert.Equal(["A", "B", "C"], movie.Cast);
+      Assert.Equal([new CastMember("A"), new CastMember("B"), new CastMember("C")], movie.Cast);
       Assert.Equal([Genre.Comedy, Genre.Western], movie.Genres);
       Assert.Equal([Language.French], movie.Languages);
+    }
+
+    [Fact]
+    public void CastNamesKeepTheirImdbIdsWhenTheBoxIsEdited()
+    {
+      using var culture = Golden.UseRecordingCulture();
+      var movie = SampleMovie();
+      movie.Cast.AddRange([new CastMember("Dave Bautista", "nm1176985"), new CastMember("Rupert Grint", "nm0342488"), new CastMember("Abby Quinn", "nm7005938")]);
+      var fields = ImdbValidation.ToFields(movie) with { Cast = "rupert grint, Dave Bautista, Typed By Hand" };
+
+      Assert.Equal("Dave Bautista, Rupert Grint, Abby Quinn", ImdbValidation.ToFields(movie).Cast);
+
+      ImdbValidation.Apply(movie, fields);
+
+      Assert.Equal([new CastMember("rupert grint", "nm0342488"), new CastMember("Dave Bautista", "nm1176985"), new CastMember("Typed By Hand", CastMember.UNKNOWN_IMDB_ID)], movie.Cast);
+    }
+
+    [Fact]
+    public void ANamePutBackFromTheImdbCastGetsItsId()
+    {
+      var movie = SampleMovie();
+      movie.ImdbCast.AddRange([new CastMember("Dave Bautista", "nm1176985"), new CastMember("Rupert Grint", "nm0342488")]);
+      movie.Cast.Add(new CastMember("Dave Bautista", "nm1176985"));
+      var fields = ImdbValidation.ToFields(movie) with { Cast = ImdbValidation.JoinNames(["Rupert Grint", "Dave Bautista"]) };
+
+      ImdbValidation.Apply(movie, fields);
+
+      Assert.Equal([new CastMember("Rupert Grint", "nm0342488"), new CastMember("Dave Bautista", "nm1176985")], movie.Cast);
+      Assert.Equal(["A", "B"], ImdbValidation.CastBoxNames(" A, ,B "));
     }
 
     [Fact]

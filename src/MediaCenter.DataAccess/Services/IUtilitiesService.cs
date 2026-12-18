@@ -29,6 +29,12 @@ namespace MediaCenter.DataAccess.Services
     Task SaveContent(ContentEdit content);
 
     /// <summary>
+    /// Cast picker: every movie and TV show in the library with any of these actors, matched by IMDb id where the library
+    /// row has one, otherwise by name ignoring case and accents.
+    /// </summary>
+    Task<IReadOnlyList<CastLibraryTitle>> GetCastLibraryTitles(IReadOnlyCollection<CastMember> cast);
+
+    /// <summary>
     /// Auto IMDB Updater: every movie and TV show loaded in full, with last update date and categories.
     /// </summary>
     Task<IReadOnlyList<ImdbUpdateCandidate>> GetImdbUpdateCandidates();

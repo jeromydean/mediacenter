@@ -110,7 +110,7 @@ namespace MediaCenter.Common.Imdb
         errorText += Environment.NewLine + "Failed to retrieve Languages.";
       }
 
-      if (!MapNames(content.Cast, details.Cast?.Where(member => member.Job == "actor" || member.Job == "actress").Select(member => member.FullName), details.Cast?.Count > 0))
+      if (!MapCast(content, details.Cast))
       {
         errorText += Environment.NewLine + "Failed to retrieve Cast.";
       }
@@ -198,6 +198,28 @@ namespace MediaCenter.Common.Imdb
       }
 
       return content.Languages.Count > 0;
+    }
+
+    /// <summary>
+    /// The actors and actresses, in IMDb billing order, with their IMDb ids, into both Cast and ImdbCast (the cast picker's
+    /// list). As with the other names, an empty credit list keeps the existing cast.
+    /// </summary>
+    private static bool MapCast(ContentEdit content, List<ImdbCastMember>? credits)
+    {
+      if (credits?.Count > 0)
+      {
+        var actors = credits
+          .Where(member => member.Job == "actor" || member.Job == "actress")
+          .Select(member => new CastMember(member.FullName!, string.IsNullOrWhiteSpace(member.Id) ? CastMember.UNKNOWN_IMDB_ID : member.Id))
+          .ToList();
+
+        content.Cast.Clear();
+        content.Cast.AddRange(actors);
+        content.ImdbCast.Clear();
+        content.ImdbCast.AddRange(actors);
+      }
+
+      return content.Cast.Count > 0;
     }
 
     private static bool MapNames(List<string> target, IEnumerable<string?>? names, bool hasSource)

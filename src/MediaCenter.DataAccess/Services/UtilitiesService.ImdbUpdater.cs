@@ -29,7 +29,7 @@ namespace MediaCenter.DataAccess.Services
         var firstFileRuntimes = (await results.ReadAsync<CandidateFileRow>()).ToLookup(row => row.movie_id);
         var genres = (await results.ReadAsync<CandidateGenreRow>()).ToLookup(row => row.movie_id, row => (Genre)row.genre_id);
         var languages = (await results.ReadAsync<CandidateLanguageRow>()).ToLookup(row => row.movie_id, row => (Language)row.language_id);
-        var cast = (await results.ReadAsync<CandidateCastRow>()).ToLookup(row => row.movie_id, row => row.actor_name ?? string.Empty);
+        var cast = (await results.ReadAsync<CandidateCastRow>()).ToLookup(row => row.movie_id, row => new CastMember(row.actor_name ?? string.Empty, row.imdb_id ?? CastMember.UNKNOWN_IMDB_ID));
         await results.ReadAsync();
         await results.ReadAsync();
         var categories = (await results.ReadAsync<CandidateCategoryRow>()).ToLookup(row => row.movie_id, row => (Category)row.category_id);
@@ -76,7 +76,7 @@ namespace MediaCenter.DataAccess.Services
         await results.ReadAsync();
         var genres = (await results.ReadAsync<CandidateTvGenreRow>()).ToLookup(row => row.tv_show_id, row => (Genre)row.genre_id);
         var languages = (await results.ReadAsync<CandidateTvLanguageRow>()).ToLookup(row => row.tv_show_id, row => (Language)row.language_id);
-        var cast = (await results.ReadAsync<CandidateTvNameRow>()).ToLookup(row => row.tv_show_id, row => row.actor_name ?? string.Empty);
+        var cast = (await results.ReadAsync<CandidateTvCastRow>()).ToLookup(row => row.tv_show_id, row => new CastMember(row.actor_name ?? string.Empty, row.imdb_id ?? CastMember.UNKNOWN_IMDB_ID));
         var categories = (await results.ReadAsync<CandidateTvCategoryRow>()).ToLookup(row => row.tv_show_id, row => (Category)row.category_id);
         var directors = (await results.ReadAsync<CandidateTvDirectorRow>()).ToLookup(row => row.tv_show_id, row => row.director_name ?? string.Empty);
         var writers = (await results.ReadAsync<CandidateTvWriterRow>()).ToLookup(row => row.tv_show_id, row => row.writer_name ?? string.Empty);
@@ -109,7 +109,7 @@ namespace MediaCenter.DataAccess.Services
       });
     }
 
-    private static void AddLists(ContentEdit content, IEnumerable<Genre> genres, IEnumerable<Language> languages, IEnumerable<string> cast, IEnumerable<string> directors, IEnumerable<string> writers)
+    private static void AddLists(ContentEdit content, IEnumerable<Genre> genres, IEnumerable<Language> languages, IEnumerable<CastMember> cast, IEnumerable<string> directors, IEnumerable<string> writers)
     {
       content.Genres.AddRange(genres);
       content.Languages.AddRange(languages);
@@ -154,6 +154,7 @@ namespace MediaCenter.DataAccess.Services
     {
       public long movie_id { get; set; }
       public string? actor_name { get; set; }
+      public string? imdb_id { get; set; }
     }
 
     private sealed class CandidateCategoryRow
@@ -200,10 +201,11 @@ namespace MediaCenter.DataAccess.Services
       public long language_id { get; set; }
     }
 
-    private sealed class CandidateTvNameRow
+    private sealed class CandidateTvCastRow
     {
       public long tv_show_id { get; set; }
       public string? actor_name { get; set; }
+      public string? imdb_id { get; set; }
     }
 
     private sealed class CandidateTvCategoryRow
